@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>National Organizational Knowledge Platform — Ministry of Health, Oman (Demo)</title>
+<title>Innovation &amp; Organizational Learning — Proposed Ejada Module | Ministry of Health, Oman (Conceptual Prototype)</title>
 <style>
 :root{
   --navy:#0B2545;
@@ -64,6 +64,10 @@ ul{list-style:none;}
 }
 .sidebar-brand p{
   font-size:11px;color:var(--gold-tint);opacity:0.85;margin-top:4px;letter-spacing:.3px;
+}
+.sidebar-disclaimer{
+  font-size:10px;line-height:1.5;color:rgba(255,255,255,0.55);
+  padding:10px 20px 14px 20px;border-bottom:1px solid rgba(255,255,255,0.12);
 }
 .nav-list{flex:1;padding:14px 10px;overflow-y:auto;}
 .nav-item{
@@ -179,6 +183,31 @@ footer.app-footer{
 .panel h3{font-size:15px;font-weight:700;color:var(--navy);margin-bottom:4px;}
 .panel .sub{font-size:12px;color:var(--gray-600);margin-bottom:16px;}
 
+/* Purpose cards (homepage) */
+.purpose-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;}
+@media(max-width:1300px){.purpose-grid{grid-template-columns:repeat(2,1fr);}}
+.purpose-card{
+  background:var(--white);border:1px solid var(--gray-200);border-radius:var(--radius);
+  padding:14px 16px;box-shadow:var(--shadow);display:flex;gap:12px;align-items:flex-start;
+}
+.purpose-card .p-icon{
+  width:32px;height:32px;border-radius:8px;background:var(--navy-tint);flex-shrink:0;
+  display:flex;align-items:center;justify-content:center;
+}
+.purpose-card .p-icon svg{width:16px;height:16px;color:var(--navy);}
+.purpose-card .p-text{font-size:12.5px;color:var(--gray-800);line-height:1.5;}
+
+/* Demo data panel (cost avoidance) */
+.demo-data-panel{position:relative;}
+.demo-data-tag{
+  display:inline-block;font-size:10px;font-weight:700;letter-spacing:.3px;color:var(--gold-dark);
+  background:var(--gold-tint);border:1px solid var(--gold);padding:4px 10px;border-radius:20px;margin-bottom:4px;
+}
+.cost-formula{
+  margin-top:12px;font-size:11.5px;color:var(--gray-600);background:var(--gray-50);
+  border:1px dashed var(--gray-300);border-radius:8px;padding:10px 12px;line-height:1.6;
+}
+
 .init-card{
   background:var(--white);border:1px solid var(--gray-200);border-radius:var(--radius);
   padding:16px;box-shadow:var(--shadow);display:flex;flex-direction:column;gap:10px;
@@ -201,6 +230,53 @@ footer.app-footer{
 .badge-validated{background:var(--navy);color:var(--white);}
 .badge-adapt{background:var(--gold);color:var(--navy-dark);}
 .badge-implemented{background:var(--navy-light);color:var(--white);}
+.badge-demo-example{background:#EAF3EC;color:#2E7D5B;border:1px solid #B7DAC0;}
+
+/* Demo example ribbon */
+.demo-example-ribbon{
+  display:flex;align-items:center;gap:8px;flex-wrap:wrap;
+  background:rgba(255,255,255,0.12);border:1px dashed rgba(255,255,255,0.5);
+  border-radius:8px;padding:8px 12px;margin-bottom:12px;font-size:11.5px;color:var(--white);
+}
+
+/* Adoption history */
+.history-item{
+  border-left:3px solid var(--navy-light);padding:8px 0 8px 14px;margin-bottom:10px;
+}
+html[dir="rtl"] .history-item{border-left:none;border-right:3px solid var(--navy-light);padding:8px 14px 8px 0;}
+.history-item .h-attrib{font-size:12px;font-weight:700;color:var(--navy);}
+.history-item .h-meta{font-size:11.5px;color:var(--gray-600);margin-top:2px;}
+.history-item .h-outcome{font-size:12px;color:var(--gray-800);margin-top:4px;line-height:1.5;}
+
+/* Workflow stepper */
+.workflow-stepper{display:flex;flex-wrap:wrap;gap:0;margin:18px 0;}
+.wf-step{
+  flex:1;min-width:110px;text-align:center;position:relative;padding:0 6px;
+}
+.wf-step .wf-circle{
+  width:32px;height:32px;border-radius:50%;background:var(--gray-100);border:2px solid var(--gray-300);
+  display:flex;align-items:center;justify-content:center;margin:0 auto 6px auto;
+  font-size:12px;font-weight:800;color:var(--gray-600);
+}
+.wf-step.done .wf-circle{background:var(--navy);border-color:var(--navy);color:var(--white);}
+.wf-step.current .wf-circle{background:var(--gold);border-color:var(--gold-dark);color:var(--navy-dark);}
+.wf-step .wf-label{font-size:10.5px;color:var(--gray-600);font-weight:600;line-height:1.3;}
+.wf-step.done .wf-label, .wf-step.current .wf-label{color:var(--navy);}
+.wf-step::before{
+  content:"";position:absolute;top:16px;left:-50%;width:100%;height:2px;background:var(--gray-300);z-index:0;
+}
+.wf-step:first-child::before{display:none;}
+.wf-step.done::before{background:var(--navy);}
+
+/* Search before registering */
+.search-result-card{
+  background:var(--white);border:1px solid var(--gray-200);border-radius:var(--radius);
+  padding:14px 16px;box-shadow:var(--shadow);display:flex;justify-content:space-between;
+  align-items:center;gap:12px;margin-bottom:10px;flex-wrap:wrap;
+}
+.search-result-card .sr-title{font-size:13.5px;font-weight:700;color:var(--navy);}
+.search-result-card .sr-meta{font-size:11.5px;color:var(--gray-600);margin-top:2px;}
+.search-result-actions{display:flex;gap:8px;flex-wrap:wrap;}
 
 .btn{
   display:inline-flex;align-items:center;justify-content:center;gap:7px;
@@ -457,6 +533,7 @@ html[dir="rtl"] .filter-bar input[type="text"]{ padding:9px 34px 9px 12px; }
 html[dir="rtl"] .section-block ul li{ padding-left:0; padding-right:18px; }
 html[dir="rtl"] .section-block ul li::before{ left:auto; right:0; }
 html[dir="rtl"] .detail-hero::after{ right:auto; left:-40px; }
+html[dir="rtl"] .wf-step::before{ left:auto; right:-50%; }
 </style>
 </head>
 <body>
@@ -467,9 +544,10 @@ html[dir="rtl"] .detail-hero::after{ right:auto; left:-40px; }
   <nav class="sidebar">
     <div class="sidebar-brand">
       <div class="crest">MoH</div>
-      <h1 data-i18n-html="brandTitleHtml">National Organizational<br>Knowledge Platform</h1>
-      <p data-i18n="brandSubtitle">Ministry of Health — Sultanate of Oman</p>
+      <h1 data-i18n-html="brandTitleHtml">Innovation &amp; Organizational<br>Learning Module</h1>
+      <p data-i18n="brandSubtitle">Proposed module within Ejada (إجادة) — Ministry of Health, Sultanate of Oman</p>
     </div>
+    <div class="sidebar-disclaimer" data-i18n="sidebarDisclaimer">Conceptual prototype — not a new platform, not an official MoH system.</div>
     <div class="nav-list" id="navList">
       <!-- injected -->
     </div>
@@ -478,7 +556,7 @@ html[dir="rtl"] .detail-hero::after{ right:auto; left:-40px; }
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16v16H4z" opacity="0"/><path d="M21 8V7l-3 2-3-2-3 2-3-2-3 2-3-2v10a2 2 0 0 0 2 2h13a2 2 0 0 0 2-2V8Z"/><path d="M3 7l9 6 9-6"/></svg>
         <span data-i18n="contactOwnerNav">Contact Initiative Owner</span>
       </div>
-      <div class="tag" data-i18n="demoTag">Demo Prototype v1.0</div>
+      <div class="tag" data-i18n="demoTag">Conceptual Prototype v2.0 — Not Live</div>
     </div>
   </nav>
 
@@ -491,7 +569,7 @@ html[dir="rtl"] .detail-hero::after{ right:auto; left:-40px; }
       </div>
       <div class="topbar-right">
         <button class="lang-toggle" id="langToggleBtn" onclick="toggleLanguage()">العربية</button>
-        <span class="demo-pill" data-i18n="demoPill">CONCEPT DEMONSTRATION — NOT AN OFFICIAL MOH SYSTEM</span>
+        <span class="demo-pill" data-i18n="demoPill">CONCEPTUAL PROTOTYPE — PROPOSED MODULE WITHIN EJADA</span>
         <div class="user-chip">
           <div class="avatar">AH</div>
           <span data-i18n="userName">Atab Said Al Habsi</span>
@@ -504,12 +582,22 @@ html[dir="rtl"] .detail-hero::after{ right:auto; left:-40px; }
       <!-- ================= DASHBOARD ================= -->
       <section class="page active" id="page-dashboard">
         <div class="page-header">
-          <div class="eyebrow" data-i18n="dashEyebrow">Executive Overview</div>
-          <h2 data-i18n="dashTitle">Organizational Learning Dashboard</h2>
-          <p data-i18n="dashDesc">Recognition is not the end of an initiative — it is the beginning of organizational learning. This platform tracks how recognized ideas become shared, validated, adapted, and improved knowledge across the organization.</p>
+          <div class="eyebrow" data-i18n="dashEyebrow">Proposed Innovation &amp; Organizational Learning Module — Ejada</div>
+          <h2 data-i18n="dashTitle">From Recognition to Organizational Learning</h2>
+          <p data-i18n="dashDesc">A proposed way to turn individual recognition into shared institutional knowledge within the existing Ejada system — so that a good idea in one department can be found, understood, and reused in another.</p>
         </div>
 
+        <div class="purpose-grid" id="purposeGrid" style="margin-bottom:22px;"></div>
+
         <div class="grid grid-5" id="dashStats" style="margin-bottom:20px;"></div>
+
+        <div class="panel demo-data-panel" style="margin-bottom:20px;">
+          <h3 data-i18n="costPanelTitle">Estimated Resource Savings / Cost Avoidance</h3>
+          <div class="sub" data-i18n="costPanelSub">Illustrative demo figures showing how avoiding duplicated effort can be estimated once similar initiatives are linked</div>
+          <div class="demo-data-tag" data-i18n="demoDataTag">Demo Data — Illustrative Only</div>
+          <div class="grid grid-3" id="costStats" style="margin-top:12px;"></div>
+          <p class="cost-formula" id="costFormula"></p>
+        </div>
 
         <div class="grid" style="grid-template-columns:1.5fr 1fr;gap:16px;align-items:start;">
           <div class="panel">
@@ -561,13 +649,16 @@ html[dir="rtl"] .detail-hero::after{ right:auto; left:-40px; }
       <section class="page" id="page-detail">
         <a class="back-link" style="color:var(--navy);font-size:12px;font-weight:600;display:inline-block;margin-bottom:14px;cursor:pointer;" onclick="navigate('page-initiatives')" data-i18n="backToLibrary">&larr; Back to Initiatives Library</a>
         <div class="detail-hero">
+          <div id="detailDemoRibbon"></div>
           <div id="detailStatusRow" style="margin-bottom:8px;"></div>
           <h2 id="detailTitle"></h2>
           <div class="owner-row" id="detailOwnerRow"></div>
           <div class="cats" id="detailCats"></div>
           <div class="actions">
-            <button class="btn btn-gold" onclick="openAdaptationModal(currentDetailId)" data-i18n="btnRequestAdaptation">Request Adaptation</button>
+            <button class="btn btn-gold" onclick="openAdaptationModal(currentDetailId)" data-i18n="btnRequestAdaptation">Request Adoption / Adaptation</button>
             <button class="btn btn-outline" style="background:rgba(255,255,255,0.1);color:#fff;border-color:rgba(255,255,255,0.4);" onclick="openContactModal()" data-i18n="btnContactOwner">Contact Initiative Owner</button>
+            <button class="btn btn-outline" style="background:rgba(255,255,255,0.1);color:#fff;border-color:rgba(255,255,255,0.4);" onclick="navigate('page-lessons')" data-i18n="btnViewLessons">View Lessons Learned</button>
+            <button class="btn btn-outline" style="background:rgba(255,255,255,0.1);color:#fff;border-color:rgba(255,255,255,0.4);" onclick="openResource('guide')" data-i18n="btnViewGuide">View Implementation Guide</button>
           </div>
         </div>
 
@@ -592,6 +683,14 @@ html[dir="rtl"] .detail-hero::after{ right:auto; left:-40px; }
           <ul id="detailLessons"></ul>
         </div>
         <div class="section-block">
+          <div class="s-label"><div class="s-letter" data-i18n="letterG">G</div><h3 data-i18n="secAdaptation">Adaptation Considerations</h3></div>
+          <p id="detailAdaptation"></p>
+        </div>
+        <div class="section-block">
+          <div class="s-label"><div class="s-letter" data-i18n="letterH">H</div><h3 data-i18n="secHistory">History of Reuse &amp; Adaptation</h3></div>
+          <div id="detailHistory"></div>
+        </div>
+        <div class="section-block">
           <div class="s-label"><div class="s-letter" data-i18n="letterF">F</div><h3 data-i18n="secResources">Evidence &amp; Resources</h3></div>
           <div class="resource-grid" id="detailResources"></div>
         </div>
@@ -601,7 +700,7 @@ html[dir="rtl"] .detail-hero::after{ right:auto; left:-40px; }
       <section class="page" id="page-journey">
         <div class="page-header">
           <div class="eyebrow" data-i18n="jEyebrow">The Framework</div>
-          <h2 data-i18n="jTitle">Knowledge Journey — The Seven-Stage Cycle</h2>
+          <h2 data-i18n="jTitle">Knowledge Journey — The Eight-Stage Cycle</h2>
           <p data-i18n="jDesc">Click each stage to see how a recognized initiative moves through the cycle. The final stage feeds directly back into organizational learning and future initiatives.</p>
         </div>
         <div class="journey-wrap">
@@ -663,32 +762,109 @@ html[dir="rtl"] .detail-hero::after{ right:auto; left:-40px; }
         <div class="gov-flow">
           <div class="gov-tier top">
             <div class="g-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2 3 7v6c0 5 4 9 9 9s9-4 9-9V7l-9-5Z"/></svg></div>
-            <div><h4 data-i18n="govLeadership">Organizational Leadership</h4>
-              <div class="g-tags"><span data-i18n="govTag1">Strategic Direction</span><span data-i18n="govTag2">Governance</span><span data-i18n="govTag3">Organizational Learning Culture</span></div>
+            <div><h4 data-i18n="govCentral">Central Innovation &amp; Organizational Development Function</h4>
+              <div class="g-tags"><span data-i18n="govTag1">Strategic Direction</span><span data-i18n="govTag2">Policy Alignment</span><span data-i18n="govTag3">Organizational Learning Culture</span></div>
             </div>
           </div>
           <div class="gov-arrow">&uarr;&darr;</div>
           <div class="gov-tier">
             <div class="g-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 12l2 2 4-4"/><circle cx="12" cy="12" r="9"/></svg></div>
-            <div><h4 data-i18n="govCommittee">Recognition Committee</h4>
-              <div class="g-tags"><span data-i18n="govTag4">Review</span><span data-i18n="govTag5">Validation</span><span data-i18n="govTag6">Transparency</span></div>
+            <div><h4 data-i18n="govCommittee">Governorate Innovation Committee</h4>
+              <div class="g-tags"><span data-i18n="govTag4">Review</span><span data-i18n="govTag5">Validation</span><span data-i18n="govTag6">Escalation</span></div>
             </div>
           </div>
           <div class="gov-arrow">&uarr;&darr;</div>
           <div class="gov-tier">
             <div class="g-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 10h18M9 4v16"/></svg></div>
-            <div><h4 data-i18n="govManagers">Department Managers</h4>
-              <div class="g-tags"><span data-i18n="govTag7">Knowledge Sharing</span><span data-i18n="govTag8">Local Adaptation</span><span data-i18n="govTag9">Monitoring</span></div>
+            <div><h4 data-i18n="govEjadaTeam">Ejada Technical Team</h4>
+              <div class="g-tags"><span data-i18n="govTag7">Platform Administration</span><span data-i18n="govTag8">Workflow Management</span><span data-i18n="govTag9">Data Integrity</span></div>
             </div>
           </div>
           <div class="gov-arrow">&uarr;&darr;</div>
           <div class="gov-tier">
             <div class="g-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M4 21v-1a8 8 0 0 1 16 0v1"/></svg></div>
-            <div><h4 data-i18n="govOwners">Initiative Owners</h4>
+            <div><h4 data-i18n="govOwners">Employee / Initiative Owner</h4>
               <div class="g-tags"><span data-i18n="govTag10">Practical Knowledge</span><span data-i18n="govTag11">Implementation Experience</span><span data-i18n="govTag12">Lessons Learned</span></div>
             </div>
           </div>
-          <p class="gov-caption" data-i18n="govCaption">Knowledge and lessons flow upward from initiative owners into governance and strategy, while direction, validation, and support flow back down — sustaining a continuous organizational learning loop.</p>
+          <div class="gov-arrow">&uarr;&darr;</div>
+          <div class="gov-tier">
+            <div class="g-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 21h18M5 21V7l7-4 7 4v14M9 21v-6h6v6"/></svg></div>
+            <div><h4 data-i18n="govAdopting">Adopting Healthcare Institution</h4>
+              <div class="g-tags"><span data-i18n="govTag13">Local Adaptation</span><span data-i18n="govTag14">Implementation</span><span data-i18n="govTag15">Outcome Reporting</span></div>
+            </div>
+          </div>
+          <p class="gov-caption" data-i18n="govCaption">Knowledge and lessons flow upward from the initiative owner through committee review and technical publication into central strategy, while validation, support, and reusable knowledge flow back down to adopting institutions — sustaining a continuous organizational learning loop within Ejada.</p>
+        </div>
+      </section>
+
+      <!-- ================= REGISTER NEW INITIATIVE ================= -->
+      <section class="page" id="page-register">
+        <div class="page-header">
+          <div class="eyebrow" data-i18n="regEyebrow">Search Before Registering</div>
+          <h2 data-i18n="regTitle">Register a New Initiative</h2>
+          <p data-i18n="regDesc">Before registering a new initiative, search to see whether a similar initiative already exists. This avoids duplication and connects you with knowledge that may already answer your need.</p>
+        </div>
+
+        <div id="regSearchView">
+          <div class="filter-bar">
+            <div class="search-field">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg>
+              <input type="text" id="regSearch" data-i18n-ph="regSearchPh" placeholder="Search by keyword, department, or topic..." oninput="renderRegisterSearch()">
+            </div>
+          </div>
+          <div class="result-count" id="regResultCount"></div>
+          <div id="regResultsList"></div>
+          <div class="toolkit-hero" style="margin-top:18px;">
+            <div>
+              <h3 data-i18n="regNoneTitle">Didn't find a similar initiative?</h3>
+              <p data-i18n="regNoneDesc">If nothing matches your idea, continue and register it as a new initiative.</p>
+            </div>
+            <button class="btn btn-gold" onclick="showRegisterForm()" data-i18n="btnContinueRegistering">Continue Registering New Initiative</button>
+          </div>
+        </div>
+
+        <div id="regFormView" style="display:none;">
+          <a class="back-link" style="color:var(--navy);font-size:12px;font-weight:600;display:inline-block;margin-bottom:14px;cursor:pointer;" onclick="showRegisterSearch()" data-i18n="backToSearch">&larr; Back to Search</a>
+
+          <div class="panel" style="margin-bottom:18px;">
+            <h3 data-i18n="wfTitle">Submission Workflow</h3>
+            <div class="sub" data-i18n="wfSub">Once submitted, your initiative moves through the following stages</div>
+            <div class="workflow-stepper" id="workflowStepper"></div>
+          </div>
+
+          <div class="panel">
+            <h3 data-i18n="regFormTitle">New Initiative Registration Form</h3>
+            <div class="sub" data-i18n="regFormSub">Complete the fields below to submit your initiative for committee review</div>
+            <form id="registerForm" onsubmit="return submitRegisterForm(event)">
+              <div class="form-group">
+                <label data-i18n="lblInitTitle">Initiative Title</label>
+                <input type="text" data-i18n-ph="phInitTitle" placeholder="e.g., Digital Handover Checklist" required>
+              </div>
+              <div class="form-group">
+                <label data-i18n="lblInitDept">Department / Institution</label>
+                <input type="text" data-i18n-ph="phInitDept" placeholder="e.g., Nizwa Hospital, Emergency Department" required>
+              </div>
+              <div class="form-group">
+                <label data-i18n="lblInitProblem">Problem Identified</label>
+                <textarea data-i18n-ph="phInitProblem" placeholder="Describe the problem this initiative addresses..." required></textarea>
+              </div>
+              <div class="form-group">
+                <label data-i18n="lblInitIntervention">What Was Done (Intervention)</label>
+                <textarea data-i18n-ph="phInitIntervention" placeholder="Describe the intervention or solution..." required></textarea>
+              </div>
+              <div class="form-group">
+                <label data-i18n="lblInitOutcomes">Outcomes So Far</label>
+                <textarea data-i18n-ph="phInitOutcomes" placeholder="Describe results observed so far..." required></textarea>
+              </div>
+              <div class="form-group">
+                <label data-i18n="lblInitContact">Contact Person</label>
+                <input type="text" data-i18n-ph="phInitContact" placeholder="Name and role" required>
+              </div>
+              <button type="submit" class="btn btn-primary btn-block" data-i18n="btnSubmitInitiative">Submit for Committee Review</button>
+              <div class="success-msg" id="registerSuccess" data-i18n="registerSuccessMsg">Submitted for demonstration purposes. In the full platform, your initiative would now enter the Committee Review stage shown above.</div>
+            </form>
+          </div>
         </div>
       </section>
 
@@ -717,7 +893,7 @@ html[dir="rtl"] .detail-hero::after{ right:auto; left:-40px; }
 
     </main>
 
-    <footer class="app-footer" data-i18n="footer">Concept Demonstration Prototype – For Academic Presentation Purposes</footer>
+    <footer class="app-footer" data-i18n="footer">Conceptual Prototype — Proposed Innovation &amp; Organizational Learning Module for the Ejada System | Not an Official Ministry of Health Platform | Prepared by Atab Said Al Habsi</footer>
   </div>
 </div>
 
@@ -751,6 +927,10 @@ html[dir="rtl"] .detail-hero::after{ right:auto; left:-40px; }
           <textarea data-i18n-ph="phWhatAdapt" placeholder="e.g., staffing model, documentation format, local workflow..." required></textarea>
         </div>
         <div class="form-group">
+          <label data-i18n="lblLocalContext">Local Context (facility size, resources, constraints)</label>
+          <textarea data-i18n-ph="phLocalContext" placeholder="Describe your facility's size, available resources, and any constraints relevant to adaptation..." required></textarea>
+        </div>
+        <div class="form-group">
           <label data-i18n="lblResponsible">Responsible Person</label>
           <input type="text" data-i18n-ph="phResponsible" placeholder="Name and role" required>
         </div>
@@ -761,6 +941,18 @@ html[dir="rtl"] .detail-hero::after{ right:auto; left:-40px; }
         <button type="submit" class="btn btn-primary btn-block" data-i18n="btnSubmitRequest">Submit Request</button>
         <div class="success-msg" id="adaptSuccess" data-i18n="adaptSuccessMsg">Request submitted for demonstration purposes. The initiative owner and Department Manager would be notified in the full platform.</div>
       </form>
+      <div id="outcomeFormWrap" style="margin-top:18px;padding-top:16px;border-top:1px solid var(--gray-200);">
+        <h3 style="font-size:13.5px;font-weight:800;color:var(--navy);margin-bottom:4px;" data-i18n="outcomeTitle">Already Implemented? Record the Outcome</h3>
+        <p style="font-size:11.5px;color:var(--gray-600);margin-bottom:12px;" data-i18n="outcomeDesc">If your institution already adopted this initiative, record what happened so future adopters can learn from your experience.</p>
+        <form id="outcomeForm" onsubmit="return submitOutcomeForm(event)">
+          <div class="form-group">
+            <label data-i18n="lblOutcomeResult">What was the result of implementation?</label>
+            <textarea data-i18n-ph="phOutcomeResult" placeholder="Briefly describe the outcome after adaptation..." required></textarea>
+          </div>
+          <button type="submit" class="btn btn-outline btn-block" data-i18n="btnSubmitOutcome">Submit Outcome</button>
+          <div class="success-msg" id="outcomeSuccess" data-i18n="outcomeSuccessMsg">Outcome recorded for demonstration purposes. In the full platform, this would be added to the initiative's adoption history.</div>
+        </form>
+      </div>
     </div>
   </div>
 </div>
@@ -819,6 +1011,7 @@ let LANG = 'en';
 const NAV_ITEMS = [
   {page:'page-dashboard', labelKey:'navDashboard', icon:'M3 13h8V3H3v10Zm0 8h8v-6H3v6Zm10 0h8V11h-8v10Zm0-18v6h8V3h-8Z'},
   {page:'page-initiatives', labelKey:'navInitiatives', icon:'M4 19.5V6a2 2 0 0 1 2-2h11a2 2 0 0 1 2 2v14M6 22h12M6 2h9M6 22a2 2 0 0 1-2-2.5'},
+  {page:'page-register', labelKey:'navRegister', icon:'M12 5v14M5 12h14'},
   {page:'page-bestpractices', labelKey:'navBestPractices', icon:'M12 2l2.6 6.6L21 9.3l-5 4.6 1.4 6.9L12 17.6 6.6 20.8 8 13.9 3 9.3l6.4-.7Z'},
   {page:'page-lessons', labelKey:'navLessons', icon:'M4 19.5A2.5 2.5 0 0 1 6.5 17H20M4 4.5A2.5 2.5 0 0 1 6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15Z'},
   {page:'page-journey', labelKey:'navJourney', icon:'M12 2v4M12 18v4M4.9 4.9l2.8 2.8M16.3 16.3l2.8 2.8M2 12h4M18 12h4M4.9 19.1l2.8-2.8M16.3 7.7l2.8-2.8'},
@@ -865,23 +1058,40 @@ const YEARS = [2025,2024,2023];
 /* ======================= UI STRINGS ======================= */
 const STR = {
   en: {
-    brandTitleHtml:"National Organizational<br>Knowledge Platform", brandSubtitle:"Ministry of Health — Sultanate of Oman",
-    contactOwnerNav:"Contact Initiative Owner", demoTag:"Demo Prototype v1.0",
+    brandTitleHtml:"Innovation &amp; Organizational<br>Learning Module", brandSubtitle:"Proposed module within Ejada (إجادة) — Ministry of Health, Sultanate of Oman",
+    sidebarDisclaimer:"Conceptual prototype — not a new platform, not an official MoH system.",
+    contactOwnerNav:"Contact Initiative Owner", demoTag:"Conceptual Prototype v2.0 — Not Live",
     globalSearchPh:"Search initiatives, best practices, lessons learned...",
-    demoPill:"CONCEPT DEMONSTRATION — NOT AN OFFICIAL MOH SYSTEM", userName:"Atab Said Al Habsi",
-    footer:"Concept Demonstration Prototype – For Academic Presentation Purposes | Prepared by Atab Said Al Habsi",
+    demoPill:"CONCEPTUAL PROTOTYPE — PROPOSED MODULE WITHIN EJADA", userName:"Atab Said Al Habsi",
+    footer:"Conceptual Prototype — Proposed Innovation & Organizational Learning Module for the Ejada System | Not an Official Ministry of Health Platform | Prepared by Atab Said Al Habsi",
     langToggle:"العربية",
 
-    navDashboard:"Dashboard", navInitiatives:"Initiatives", navBestPractices:"Best Practices",
+    navDashboard:"Dashboard", navInitiatives:"Initiatives", navRegister:"Register Initiative", navBestPractices:"Best Practices",
     navLessons:"Lessons Learned", navJourney:"Knowledge Journey", navIndicators:"Success Indicators",
     navGovernance:"Governance", navToolkit:"Replication Toolkit",
 
-    dashEyebrow:"Executive Overview", dashTitle:"Organizational Learning Dashboard",
-    dashDesc:"Recognition is not the end of an initiative — it is the beginning of organizational learning. This platform tracks how recognized ideas become shared, validated, adapted, and improved knowledge across the organization.",
+    dashEyebrow:"Proposed Innovation & Organizational Learning Module — Ejada", dashTitle:"From Recognition to Organizational Learning",
+    dashDesc:"A proposed way to turn individual recognition into shared institutional knowledge within the existing Ejada system — so that a good idea in one department can be found, understood, and reused in another.",
     dashChartTitle:"Knowledge Reuse Across Departments", dashChartSub:"Share of departments actively reusing validated organizational knowledge",
     dashRecentTitle:"Recent Successful Initiatives", dashRecentSub:"Newly recognized or recently validated initiatives",
     statRecognized:"Recognized Initiatives", statValidated:"Validated Initiatives", statBestPractices:"Shared Best Practices",
     statReplicated:"Replicated / Adapted Initiatives", statLessons:"Lessons Learned Captured",
+    statAdoptionRequests:"Adoption Requests Received", statInstitutions:"Institutions Participating", statDuplicationAvoided:"Duplication Cases Avoided",
+
+    costPanelTitle:"Estimated Resource Savings / Cost Avoidance", costPanelSub:"Illustrative demo figures showing how avoiding duplicated effort can be estimated once similar initiatives are linked",
+    demoDataTag:"Demo Data — Illustrative Only",
+    costStat1:"Duplicate Efforts Avoided", costStat2:"Estimated Staff-Hours Saved", costStat3:"Estimated Cost Avoidance (OMR)",
+    costFormulaText:"Illustrative formula: Cost Avoidance = (Number of duplicated efforts avoided) × (Average hours to re-develop a similar initiative) × (Average staff hourly cost). Figures shown are demo estimates for illustration only, not actual Ministry of Health data.",
+
+    purpose1:"Capture the knowledge behind a recognized initiative, not just the recognition itself.",
+    purpose2:"Let employees search before registering, to avoid duplicating work that already exists.",
+    purpose3:"Provide a clear, transparent path from submission to approval and publication.",
+    purpose4:"Preserve attribution to the original initiative owner, even when adopted elsewhere.",
+    purpose5:"Make validated initiatives discoverable and reusable across departments and institutions.",
+    purpose6:"Support genuine local adaptation, not simple copying, guided by the original owner.",
+    purpose7:"Record real implementation outcomes after adoption, for future adopters to learn from.",
+    purpose8:"Estimate resource savings and cost avoidance from reduced duplication of effort.",
+    purpose9:"Strengthen a culture of continuous organizational learning within the existing Ejada system.",
 
     libEyebrow:"Knowledge Library", libTitle:"Initiatives Library",
     libDesc:"Browse recognized initiatives from across the organization — search and filter by department, category, status, or year.",
@@ -895,14 +1105,23 @@ const STR = {
 
     backToLibrary:"← Back to Initiatives Library",
     lblOwner:"Owner:", lblOrg:"Organization:", lblDept:"Department:", lblYear:"Year:",
-    btnRequestAdaptation:"Request Adaptation", btnContactOwner:"Contact Initiative Owner",
-    letterA:"A", letterB:"B", letterC:"C", letterD:"D", letterE:"E", letterF:"F",
+    btnRequestAdaptation:"Request Adoption / Adaptation", btnContactOwner:"Contact Initiative Owner",
+    btnViewLessons:"View Lessons Learned", btnViewGuide:"View Implementation Guide",
+    letterA:"A", letterB:"B", letterC:"C", letterD:"D", letterE:"E", letterF:"F", letterG:"G", letterH:"H",
     secProblem:"Problem Identified", secIntervention:"Intervention", secProcess:"Implementation Process",
     secOutcomes:"Outcomes", secLessons:"Lessons Learned", secResources:"Evidence & Resources",
+    secAdaptation:"Adaptation Considerations", secHistory:"History of Reuse & Adaptation",
     demoDocument:"Demonstration document",
+    demoExampleLabel:"Demo Example", approvedLabel:"Approved",
+    demoExampleRibbonText:"This is a demo example showing how an approved initiative would appear once published in the module.",
+    noAdaptationNote:"No specific adaptation considerations recorded for this demonstration initiative yet.",
+    noHistoryNote:"No adoption history recorded yet for this demonstration initiative.",
+    originallyDeveloped:"Originally developed by",
+    adaptedImplementedBy:"Adapted / implemented by",
+    outcomeLabel:"Outcome:",
 
-    jEyebrow:"The Framework", jTitle:"Knowledge Journey — The Seven-Stage Cycle",
-    jDesc:"Click each stage to see how a recognized initiative moves through the cycle. The final stage feeds directly back into organizational learning and future initiatives.",
+    jEyebrow:"The Framework", jTitle:"Knowledge Journey — The Eight-Stage Cycle",
+    jDesc:"Click each stage to see how a registered initiative moves through the cycle. The final stage feeds directly back into organizational learning and future initiatives.",
     journeyCenterHtml:"Continuous<br>Organizational<br>Learning",
     stageLabel:n=>`STAGE ${n}`,
     journeyFeedbackNote:"<b>This stage feeds back into Stage 1 — Recognize.</b> Insights from continuous improvement inform which new initiatives are identified and recognized next, closing the organizational learning loop.",
@@ -923,12 +1142,13 @@ const STR = {
     progAdaptation:"Adaptation Uptake (6 / 10 target)", progLessons:"Lessons Captured (27 / 35 target)",
 
     govEyebrow:"Structure", govTitle:"Governance",
-    govDesc:"Responsibility moves from an individual initiative owner up through a structured governance model that sustains organizational learning.",
-    govLeadership:"Organizational Leadership", govTag1:"Strategic Direction", govTag2:"Governance", govTag3:"Organizational Learning Culture",
-    govCommittee:"Recognition Committee", govTag4:"Review", govTag5:"Validation", govTag6:"Transparency",
-    govManagers:"Department Managers", govTag7:"Knowledge Sharing", govTag8:"Local Adaptation", govTag9:"Monitoring",
-    govOwners:"Initiative Owners", govTag10:"Practical Knowledge", govTag11:"Implementation Experience", govTag12:"Lessons Learned",
-    govCaption:"Knowledge and lessons flow upward from initiative owners into governance and strategy, while direction, validation, and support flow back down — sustaining a continuous organizational learning loop.",
+    govDesc:"Responsibility moves from an individual initiative owner up through the existing governance structures that sustain organizational learning within Ejada — no new governing body is proposed.",
+    govCentral:"Central Innovation & Organizational Development Function", govTag1:"Strategic Direction", govTag2:"Policy Alignment", govTag3:"Organizational Learning Culture",
+    govCommittee:"Governorate Innovation Committee", govTag4:"Review", govTag5:"Validation", govTag6:"Escalation",
+    govEjadaTeam:"Ejada Technical Team", govTag7:"Platform Administration", govTag8:"Workflow Management", govTag9:"Data Integrity",
+    govOwners:"Employee / Initiative Owner", govTag10:"Practical Knowledge", govTag11:"Implementation Experience", govTag12:"Lessons Learned",
+    govAdopting:"Adopting Healthcare Institution", govTag13:"Local Adaptation", govTag14:"Implementation", govTag15:"Outcome Reporting",
+    govCaption:"Knowledge and lessons flow upward from the initiative owner through committee review and technical publication into central strategy, while validation, support, and reusable knowledge flow back down to adopting institutions — sustaining a continuous organizational learning loop within Ejada.",
 
     tkEyebrow:"Adapt & Replicate", tkTitle:"Replication Toolkit",
     tkDesc:"Departments do not simply copy a validated initiative — they learn from the original owner and adapt the knowledge to their own context.",
@@ -943,10 +1163,15 @@ const STR = {
     lblDeptInstitution:"Department / Institution", phDeptInstitution:"e.g., Sohar Hospital, Emergency Department",
     lblWhyRelevant:"Why is this initiative relevant to your context?", phWhyRelevant:"Briefly describe the local need or opportunity...",
     lblWhatAdapt:"What needs to be adapted locally?", phWhatAdapt:"e.g., staffing model, documentation format, local workflow...",
+    lblLocalContext:"Local Context (facility size, resources, constraints)", phLocalContext:"Describe your facility's size, available resources, and any constraints relevant to adaptation...",
     lblResponsible:"Responsible Person", phResponsible:"Name and role",
     lblExpectedDate:"Expected Implementation Date",
     btnSubmitRequest:"Submit Request",
     adaptSuccessMsg:"Request submitted for demonstration purposes. The initiative owner and Department Manager would be notified in the full platform.",
+    outcomeTitle:"Already Implemented? Record the Outcome", outcomeDesc:"If your institution already adopted this initiative, record what happened so future adopters can learn from your experience.",
+    lblOutcomeResult:"What was the result of implementation?", phOutcomeResult:"Briefly describe the outcome after adaptation...",
+    btnSubmitOutcome:"Submit Outcome",
+    outcomeSuccessMsg:"Outcome recorded for demonstration purposes. In the full platform, this would be added to the initiative's adoption history.",
 
     modalContactTitle:"Contact Initiative Owner", contactSubtitle:"Atab Said Al Habsi — Nursing Services, Al Amal Hospital",
     lblYourName:"Your Name", phYourName:"Full name",
@@ -955,26 +1180,63 @@ const STR = {
     btnSendMessage:"Send Message",
     contactSuccessMsg:"Message sent for demonstration purposes. In the full platform, the initiative owner would be notified directly.",
 
-    resourceDefaultTitle:"Document", resourceDefaultSub:"Demonstration document preview"
+    resourceDefaultTitle:"Document", resourceDefaultSub:"Demonstration document preview",
+
+    regEyebrow:"Search Before Registering", regTitle:"Register a New Initiative",
+    regDesc:"Before registering a new initiative, search to see whether a similar initiative already exists. This avoids duplication and connects you with knowledge that may already answer your need.",
+    regSearchPh:"Search by keyword, department, or topic...",
+    regResultsFound:n=>`${n} similar initiative${n!==1?'s':''} found`, regNoResults:"No similar initiatives found for this search.",
+    regNoneTitle:"Didn't find a similar initiative?", regNoneDesc:"If nothing matches your idea, continue and register it as a new initiative.",
+    btnContinueRegistering:"Continue Registering New Initiative", backToSearch:"← Back to Search",
+    btnViewInitiative:"View", btnAdoptInitiative:"Request Adoption",
+    wfTitle:"Submission Workflow", wfSub:"Once submitted, your initiative moves through the following stages",
+    wfStep1:"Submission", wfStep2:"Committee Review", wfStep3:"Clarification", wfStep4:"Validation",
+    wfStep5:"Classification", wfStep6:"Approval", wfStep7:"Publication",
+    regFormTitle:"New Initiative Registration Form", regFormSub:"Complete the fields below to submit your initiative for committee review",
+    lblInitTitle:"Initiative Title", phInitTitle:"e.g., Digital Handover Checklist",
+    lblInitDept:"Department / Institution", phInitDept:"e.g., Nizwa Hospital, Emergency Department",
+    lblInitProblem:"Problem Identified", phInitProblem:"Describe the problem this initiative addresses...",
+    lblInitIntervention:"What Was Done (Intervention)", phInitIntervention:"Describe the intervention or solution...",
+    lblInitOutcomes:"Outcomes So Far", phInitOutcomes:"Describe results observed so far...",
+    lblInitContact:"Contact Person", phInitContact:"Name and role",
+    btnSubmitInitiative:"Submit for Committee Review",
+    registerSuccessMsg:"Submitted for demonstration purposes. In the full platform, your initiative would now enter the Committee Review stage shown above."
   },
   ar: {
-    brandTitleHtml:"المنصة الوطنية<br>للمعرفة المؤسسية", brandSubtitle:"وزارة الصحة — سلطنة عُمان",
-    contactOwnerNav:"التواصل مع صاحب المبادرة", demoTag:"نموذج تجريبي إصدار 1.0",
+    brandTitleHtml:"وحدة الابتكار<br>والتعلم المؤسسي", brandSubtitle:"وحدة مقترحة ضمن نظام إجادة (Ejada) — وزارة الصحة، سلطنة عُمان",
+    sidebarDisclaimer:"نموذج تصوري تجريبي — ليس منصة جديدة، وليس نظامًا رسميًا لوزارة الصحة.",
+    contactOwnerNav:"التواصل مع صاحب المبادرة", demoTag:"نموذج تصوري تجريبي، الإصدار 2.0 — غير مُفعَّل",
     globalSearchPh:"ابحث في المبادرات، أفضل الممارسات، الدروس المستفادة...",
-    demoPill:"نموذج توضيحي — ليس نظامًا رسميًا لوزارة الصحة", userName:"Atab Said Al Habsi",
-    footer:"نموذج توضيحي مفاهيمي – لأغراض العرض الأكاديمي | إعداد: Atab Said Al Habsi",
+    demoPill:"نموذج تصوري تجريبي — وحدة مقترحة ضمن نظام إجادة", userName:"Atab Said Al Habsi",
+    footer:"نموذج تصوري تجريبي — وحدة مقترحة للابتكار والتعلم المؤسسي ضمن نظام إجادة | ليس منصة رسمية لوزارة الصحة | إعداد: Atab Said Al Habsi",
     langToggle:"English",
 
-    navDashboard:"لوحة المعلومات", navInitiatives:"المبادرات", navBestPractices:"أفضل الممارسات",
+    navDashboard:"لوحة المعلومات", navInitiatives:"المبادرات", navRegister:"تسجيل مبادرة", navBestPractices:"أفضل الممارسات",
     navLessons:"الدروس المستفادة", navJourney:"رحلة المعرفة", navIndicators:"مؤشرات النجاح",
     navGovernance:"الحوكمة", navToolkit:"حقيبة أدوات التكرار",
 
-    dashEyebrow:"نظرة تنفيذية عامة", dashTitle:"لوحة معلومات التعلم المؤسسي",
-    dashDesc:"التكريم ليس نهاية المبادرة، بل بداية التعلم المؤسسي. تتابع هذه المنصة كيف تتحول الأفكار المكرَّمة إلى معرفة مشتركة ومعتمدة ومكيَّفة ومحسَّنة عبر المؤسسة.",
+    dashEyebrow:"وحدة مقترحة للابتكار والتعلم المؤسسي — إجادة", dashTitle:"من التكريم إلى التعلم المؤسسي",
+    dashDesc:"فكرة مقترحة لتحويل التكريم الفردي إلى معرفة مؤسسية مشتركة ضمن نظام إجادة الحالي — بحيث يمكن العثور على فكرة جيدة في قسم ما وفهمها وإعادة استخدامها في قسم آخر.",
     dashChartTitle:"إعادة استخدام المعرفة بين الأقسام", dashChartSub:"نسبة الأقسام التي تعيد استخدام المعرفة المؤسسية المعتمدة بفعالية",
     dashRecentTitle:"أحدث المبادرات الناجحة", dashRecentSub:"مبادرات كُرِّمت حديثًا أو اعتُمدت مؤخرًا",
     statRecognized:"المبادرات المكرَّمة", statValidated:"المبادرات المعتمدة", statBestPractices:"أفضل الممارسات المشتركة",
     statReplicated:"المبادرات المكرَّرة / المكيَّفة", statLessons:"الدروس المستفادة الموثقة",
+    statAdoptionRequests:"طلبات التبنّي المستلمة", statInstitutions:"المؤسسات المشاركة", statDuplicationAvoided:"حالات ازدواجية تم تجنبها",
+
+    costPanelTitle:"تقدير وفورات الموارد / تجنب التكاليف", costPanelSub:"أرقام توضيحية تجريبية تبيّن كيف يمكن تقدير تجنب الجهد المكرر عند ربط المبادرات المتشابهة",
+    demoDataTag:"بيانات تجريبية — لأغراض التوضيح فقط",
+    costStat1:"حالات ازدواجية تم تجنبها", costStat2:"ساعات عمل مقدَّرة تم توفيرها", costStat3:"تقدير تجنب التكلفة (ر.ع.)",
+    costFormulaText:"معادلة توضيحية: تجنب التكلفة = (عدد حالات الازدواجية التي تم تجنبها) × (متوسط الساعات اللازمة لتطوير مبادرة مماثلة) × (متوسط تكلفة الساعة للموظف). الأرقام المعروضة تقديرات تجريبية لأغراض التوضيح فقط، وليست بيانات فعلية لوزارة الصحة.",
+
+    purpose1:"توثيق المعرفة الكامنة خلف المبادرة المكرَّمة، لا الاكتفاء بالتكريم نفسه.",
+    purpose2:"تمكين الموظفين من البحث قبل التسجيل، لتجنب تكرار عمل قائم بالفعل.",
+    purpose3:"توفير مسار واضح وشفاف من التقديم إلى الاعتماد والنشر.",
+    purpose4:"الحفاظ على نسبة الفضل لصاحب المبادرة الأصلي، حتى عند تبنّيها في جهة أخرى.",
+    purpose5:"إتاحة المبادرات المعتمدة للاكتشاف وإعادة الاستخدام بين الأقسام والمؤسسات.",
+    purpose6:"دعم التكييف المحلي الحقيقي، لا مجرد النسخ، بتوجيه من صاحب المبادرة الأصلي.",
+    purpose7:"توثيق نتائج التنفيذ الفعلية بعد التبنّي، ليستفيد منها المتبنّون لاحقًا.",
+    purpose8:"تقدير وفورات الموارد وتجنب التكاليف الناتجة عن تقليل ازدواجية الجهد.",
+    purpose9:"تعزيز ثقافة التعلم المؤسسي المستمر ضمن نظام إجادة القائم.",
 
     libEyebrow:"مكتبة المعرفة", libTitle:"مكتبة المبادرات",
     libDesc:"تصفّح المبادرات المكرَّمة من مختلف أنحاء المؤسسة — ابحث وصفِّ حسب القسم أو الفئة أو الحالة أو السنة.",
@@ -988,14 +1250,23 @@ const STR = {
 
     backToLibrary:"→ العودة إلى مكتبة المبادرات",
     lblOwner:"صاحب المبادرة:", lblOrg:"الجهة:", lblDept:"القسم:", lblYear:"السنة:",
-    btnRequestAdaptation:"طلب تكييف", btnContactOwner:"التواصل مع صاحب المبادرة",
-    letterA:"أ", letterB:"ب", letterC:"ج", letterD:"د", letterE:"هـ", letterF:"و",
+    btnRequestAdaptation:"طلب تبنّي / تكييف", btnContactOwner:"التواصل مع صاحب المبادرة",
+    btnViewLessons:"عرض الدروس المستفادة", btnViewGuide:"عرض دليل التنفيذ",
+    letterA:"أ", letterB:"ب", letterC:"ج", letterD:"د", letterE:"هـ", letterF:"و", letterG:"ز", letterH:"ح",
     secProblem:"المشكلة المحددة", secIntervention:"التدخل", secProcess:"عملية التنفيذ",
     secOutcomes:"النتائج", secLessons:"الدروس المستفادة", secResources:"الأدلة والموارد",
+    secAdaptation:"اعتبارات التكييف", secHistory:"سجل إعادة الاستخدام والتكييف",
     demoDocument:"مستند توضيحي",
+    demoExampleLabel:"مثال توضيحي", approvedLabel:"معتمدة",
+    demoExampleRibbonText:"هذا مثال توضيحي يبيّن كيف تظهر المبادرة المعتمدة بعد نشرها ضمن الوحدة.",
+    noAdaptationNote:"لا توجد اعتبارات تكييف محددة موثقة لهذه المبادرة التوضيحية بعد.",
+    noHistoryNote:"لا يوجد سجل تبنٍّ موثق لهذه المبادرة التوضيحية بعد.",
+    originallyDeveloped:"طوَّرها في الأصل",
+    adaptedImplementedBy:"كيَّفها ونفَّذها",
+    outcomeLabel:"النتيجة:",
 
-    jEyebrow:"الإطار", jTitle:"رحلة المعرفة — دورة المراحل السبع",
-    jDesc:"اضغط على كل مرحلة لمعرفة كيف تنتقل المبادرة المكرَّمة عبر الدورة. تُغذّي المرحلة الأخيرة مباشرة التعلم المؤسسي والمبادرات المستقبلية.",
+    jEyebrow:"الإطار", jTitle:"رحلة المعرفة — دورة المراحل الثماني",
+    jDesc:"اضغط على كل مرحلة لمعرفة كيف تنتقل المبادرة المسجَّلة عبر الدورة. تُغذّي المرحلة الأخيرة مباشرة التعلم المؤسسي والمبادرات المستقبلية.",
     journeyCenterHtml:"التعلم<br>المؤسسي<br>المستمر",
     stageLabel:n=>`المرحلة ${n}`,
     journeyFeedbackNote:"<b>تعود هذه المرحلة إلى المرحلة الأولى — التكريم.</b> تُغذّي رؤى التحسين المستمر تحديد المبادرات الجديدة التي سيتم تكريمها لاحقًا، لتُغلق حلقة التعلم المؤسسي.",
@@ -1016,12 +1287,13 @@ const STR = {
     progAdaptation:"معدل تبني التكييف (6 / 10 هدف)", progLessons:"الدروس الموثقة (27 / 35 هدف)",
 
     govEyebrow:"الهيكل", govTitle:"الحوكمة",
-    govDesc:"تنتقل المسؤولية من صاحب المبادرة الفردي صعودًا عبر نموذج حوكمة منظم يديم التعلم المؤسسي.",
-    govLeadership:"القيادة المؤسسية", govTag1:"التوجه الاستراتيجي", govTag2:"الحوكمة", govTag3:"ثقافة التعلم المؤسسي",
-    govCommittee:"لجنة التكريم", govTag4:"المراجعة", govTag5:"الاعتماد", govTag6:"الشفافية",
-    govManagers:"مديرو الأقسام", govTag7:"مشاركة المعرفة", govTag8:"التكييف المحلي", govTag9:"المتابعة",
-    govOwners:"أصحاب المبادرات", govTag10:"المعرفة العملية", govTag11:"خبرة التنفيذ", govTag12:"الدروس المستفادة",
-    govCaption:"تتدفق المعرفة والدروس صعودًا من أصحاب المبادرات نحو الحوكمة والاستراتيجية، بينما يتدفق التوجيه والاعتماد والدعم نزولًا — لتستمر حلقة التعلم المؤسسي.",
+    govDesc:"تنتقل المسؤولية من صاحب المبادرة الفردي صعودًا عبر الهياكل التنظيمية القائمة التي تديم التعلم المؤسسي ضمن إجادة — دون اقتراح أي جهة حوكمة جديدة.",
+    govCentral:"الوظيفة المركزية للابتكار والتطوير المؤسسي", govTag1:"التوجه الاستراتيجي", govTag2:"مواءمة السياسات", govTag3:"ثقافة التعلم المؤسسي",
+    govCommittee:"لجنة الابتكار بالمحافظة", govTag4:"المراجعة", govTag5:"الاعتماد", govTag6:"التصعيد",
+    govEjadaTeam:"الفريق التقني لإجادة", govTag7:"إدارة المنصة", govTag8:"إدارة سير العمل", govTag9:"سلامة البيانات",
+    govOwners:"الموظف / صاحب المبادرة", govTag10:"المعرفة العملية", govTag11:"خبرة التنفيذ", govTag12:"الدروس المستفادة",
+    govAdopting:"المؤسسة الصحية المتبنية", govTag13:"التكييف المحلي", govTag14:"التنفيذ", govTag15:"توثيق النتائج",
+    govCaption:"تتدفق المعرفة والدروس صعودًا من صاحب المبادرة عبر مراجعة اللجنة والنشر التقني نحو الاستراتيجية المركزية، بينما يتدفق الاعتماد والدعم والمعرفة القابلة لإعادة الاستخدام نزولًا إلى المؤسسات المتبنية — لتستمر حلقة التعلم المؤسسي ضمن إجادة.",
 
     tkEyebrow:"التكييف والتكرار", tkTitle:"حقيبة أدوات التكرار",
     tkDesc:"لا تكتفي الأقسام بنسخ مبادرة معتمدة — بل تتعلم من صاحبها الأصلي وتكيّف المعرفة وفق سياقها الخاص.",
@@ -1036,10 +1308,15 @@ const STR = {
     lblDeptInstitution:"القسم / المؤسسة", phDeptInstitution:"مثال: مستشفى صحار، قسم الطوارئ",
     lblWhyRelevant:"لماذا هذه المبادرة مناسبة لسياقك؟", phWhyRelevant:"صف باختصار الحاجة أو الفرصة المحلية...",
     lblWhatAdapt:"ما الذي يحتاج إلى تكييف محليًا؟", phWhatAdapt:"مثال: نموذج التوظيف، صيغة التوثيق، سير العمل المحلي...",
+    lblLocalContext:"السياق المحلي (حجم المرفق، الموارد، القيود)", phLocalContext:"صف حجم مرفقك، والموارد المتاحة، وأي قيود ذات صلة بالتكييف...",
     lblResponsible:"الشخص المسؤول", phResponsible:"الاسم والمسمى الوظيفي",
     lblExpectedDate:"تاريخ التنفيذ المتوقع",
     btnSubmitRequest:"إرسال الطلب",
     adaptSuccessMsg:"تم إرسال الطلب لأغراض العرض التوضيحي. في المنصة الكاملة، سيتم إشعار صاحب المبادرة ومدير القسم.",
+    outcomeTitle:"هل نُفِّذت المبادرة بالفعل؟ سجِّل النتيجة", outcomeDesc:"إذا كانت مؤسستك قد تبنَّت هذه المبادرة بالفعل، سجِّل ما حدث ليستفيد المتبنّون لاحقًا من تجربتك.",
+    lblOutcomeResult:"ما نتيجة التنفيذ؟", phOutcomeResult:"صف باختصار النتيجة بعد التكييف...",
+    btnSubmitOutcome:"إرسال النتيجة",
+    outcomeSuccessMsg:"تم تسجيل النتيجة لأغراض العرض التوضيحي. في المنصة الكاملة، ستُضاف إلى سجل تبنّي المبادرة.",
 
     modalContactTitle:"التواصل مع صاحب المبادرة", contactSubtitle:"Atab Said Al Habsi — خدمات التمريض، مستشفى الأمل",
     lblYourName:"اسمك", phYourName:"الاسم الكامل",
@@ -1048,38 +1325,68 @@ const STR = {
     btnSendMessage:"إرسال الرسالة",
     contactSuccessMsg:"تم إرسال الرسالة لأغراض العرض التوضيحي. في المنصة الكاملة، سيتم إشعار صاحب المبادرة مباشرة.",
 
-    resourceDefaultTitle:"مستند", resourceDefaultSub:"معاينة مستند توضيحي"
+    resourceDefaultTitle:"مستند", resourceDefaultSub:"معاينة مستند توضيحي",
+
+    regEyebrow:"البحث قبل التسجيل", regTitle:"تسجيل مبادرة جديدة",
+    regDesc:"قبل تسجيل مبادرة جديدة، ابحث للتأكد من عدم وجود مبادرة مشابهة. يساعد ذلك على تجنب الازدواجية ويربطك بمعرفة قد تلبي حاجتك بالفعل.",
+    regSearchPh:"ابحث بكلمة مفتاحية أو قسم أو موضوع...",
+    regResultsFound:n=>`تم العثور على ${n} مبادرة مشابهة`, regNoResults:"لم يتم العثور على مبادرات مشابهة لهذا البحث.",
+    regNoneTitle:"لم تجد مبادرة مشابهة؟", regNoneDesc:"إذا لم يطابق شيء فكرتك، تابع وسجِّلها كمبادرة جديدة.",
+    btnContinueRegistering:"متابعة تسجيل مبادرة جديدة", backToSearch:"→ العودة إلى البحث",
+    btnViewInitiative:"عرض", btnAdoptInitiative:"طلب تبنّي",
+    wfTitle:"مسار سير عمل التقديم", wfSub:"بعد التقديم، تنتقل مبادرتك عبر المراحل التالية",
+    wfStep1:"التقديم", wfStep2:"مراجعة اللجنة", wfStep3:"طلب توضيح", wfStep4:"الاعتماد",
+    wfStep5:"التصنيف", wfStep6:"الموافقة", wfStep7:"النشر",
+    regFormTitle:"نموذج تسجيل مبادرة جديدة", regFormSub:"أكمل الحقول أدناه لتقديم مبادرتك لمراجعة اللجنة",
+    lblInitTitle:"عنوان المبادرة", phInitTitle:"مثال: قائمة تسليم رقمية موحدة",
+    lblInitDept:"القسم / المؤسسة", phInitDept:"مثال: مستشفى نزوى، قسم الطوارئ",
+    lblInitProblem:"المشكلة المحددة", phInitProblem:"صف المشكلة التي تعالجها هذه المبادرة...",
+    lblInitIntervention:"ما الذي تم تنفيذه (التدخل)", phInitIntervention:"صف التدخل أو الحل المقترح...",
+    lblInitOutcomes:"النتائج حتى الآن", phInitOutcomes:"صف النتائج الملاحظة حتى الآن...",
+    lblInitContact:"جهة الاتصال", phInitContact:"الاسم والمسمى الوظيفي",
+    btnSubmitInitiative:"تقديم للمراجعة من اللجنة",
+    registerSuccessMsg:"تم التقديم لأغراض العرض التوضيحي. في المنصة الكاملة، ستدخل مبادرتك الآن مرحلة مراجعة اللجنة الموضحة أعلاه."
   }
 };
 function t(key){ return STR[LANG][key]; }
 
 const INITIATIVES = [
   {
-    id:1, featured:true, deptKey:'nursing', catKeys:['leadership','knowledgeManagement','organizationalLearning','innovation'],
+    id:1, featured:true, demoExample:true, deptKey:'nursing', catKeys:['leadership','knowledgeManagement','organizationalLearning','innovation'],
     statusKeys:['validated','availableAdaptation'], year:2025,
     en:{
       title:"Recognition-to-Organizational Learning Framework", owner:"Atab Said Al Habsi", org:"Al Amal Hospital",
       summary:"A structured framework connecting recognition with knowledge capture, validation, sharing, adaptation, and continuous improvement.",
       problem:"Successful employee initiatives were recognized, but the knowledge behind them was not consistently captured or shared across departments — meaning good ideas often stayed within the team that created them.",
       intervention:"A structured organizational learning framework was introduced to connect recognition with knowledge capture, validation, sharing, adaptation, and continuous improvement, turning individual recognition into an organizational asset.",
-      process:"The framework was piloted within Nursing Services at Al Amal Hospital, using a simple documentation template completed at the point of recognition. The Recognition Committee reviewed and validated the captured knowledge, after which it was published to a shared library. Two other departments then requested adaptation guidance directly from the initiative owner, and outcomes were monitored over two quarters before wider rollout was proposed.",
+      process:"The framework was piloted within Nursing Services at Al Amal Hospital, using a simple documentation template completed at the point of recognition. The Governorate Innovation Committee reviewed and validated the captured knowledge, after which it was published to a shared library. Two other departments then requested adaptation guidance directly from the initiative owner, and outcomes were monitored over two quarters before wider rollout was proposed.",
       outcomes:["Improved visibility of successful initiatives across departments","Increased cross-department knowledge sharing activity","Greater reuse of organizational knowledge in planning discussions","Reduced duplication of improvement efforts across teams"],
       lessons:["Recognition alone does not guarantee knowledge transfer.","Short, structured templates increase documentation completion rates.","Committee validation builds trust in shared knowledge.","Adaptation works best when the original owner is involved early."],
       lessonWorked:"Embedding documentation into the existing recognition workflow encouraged consistent capture.",
       lessonNotWorked:"Early templates were too long, which discouraged quick submissions.",
-      lessonRecommendation:"Keep documentation templates short and integrate them at the point of recognition, not after."
+      lessonRecommendation:"Keep documentation templates short and integrate them at the point of recognition, not after.",
+      adaptationConsiderations:"Institutions adopting this framework should have an existing recognition or committee-review mechanism to build on. Smaller facilities may need to combine the Committee and Technical Team roles. The documentation template should stay under one page to preserve completion rates.",
+      adoptionHistory:[
+        {org:"Al Amal Hospital", note:"Originally developed by Atab Said Al Habsi, Nursing Services.", type:"origin"},
+        {org:"Nizwa Hospital", note:"Adapted / implemented by the Quality Improvement Department. Local context: smaller nursing team, combined Committee and Technical Team review into one step.", outcome:"Documentation completion rate reached 71% in the first quarter, slightly below Al Amal Hospital's pilot but still a marked improvement over the previous ad hoc process.", type:"adopted"}
+      ]
     },
     ar:{
       title:"إطار من التكريم إلى التعلم المؤسسي", owner:"Atab Said Al Habsi", org:"مستشفى الأمل",
       summary:"إطار عمل منظم يربط التكريم بتوثيق المعرفة والتحقق منها ومشاركتها وتكييفها والتحسين المستمر.",
       problem:"كانت المبادرات الناجحة للموظفين تُكرَّم، لكن المعرفة الكامنة خلفها لم تكن تُوثَّق أو تُشارك بشكل منتظم بين الأقسام — ما يعني أن الأفكار الجيدة كثيرًا ما تبقى حبيسة الفريق الذي أنشأها.",
       intervention:"تم تطبيق إطار عمل منظم للتعلم المؤسسي يربط التكريم بتوثيق المعرفة والتحقق منها ومشاركتها وتكييفها وتحسينها المستمر، محوّلًا التكريم الفردي إلى أصل معرفي مؤسسي.",
-      process:"جُرِّب الإطار داخل قسم خدمات التمريض في مستشفى الأمل، باستخدام نموذج توثيق بسيط يُستكمل عند لحظة التكريم. راجعت لجنة التكريم المعرفة الموثقة واعتمدتها، ثم نُشرت في مكتبة مشتركة. طلب قسمان آخران بعد ذلك إرشادًا للتكييف مباشرة من صاحب المبادرة، وتمت متابعة النتائج على مدى فصلين قبل اقتراح التوسع.",
+      process:"جُرِّب الإطار داخل قسم خدمات التمريض في مستشفى الأمل، باستخدام نموذج توثيق بسيط يُستكمل عند لحظة التكريم. راجعت لجنة الابتكار بالمحافظة المعرفة الموثقة واعتمدتها، ثم نُشرت في مكتبة مشتركة. طلب قسمان آخران بعد ذلك إرشادًا للتكييف مباشرة من صاحب المبادرة، وتمت متابعة النتائج على مدى فصلين قبل اقتراح التوسع.",
       outcomes:["تحسّن مستوى ظهور المبادرات الناجحة بين الأقسام","زيادة نشاط تبادل المعرفة بين الأقسام","زيادة إعادة استخدام المعرفة المؤسسية في مناقشات التخطيط","تقليل ازدواجية جهود التحسين بين الفرق"],
       lessons:["التكريم وحده لا يضمن انتقال المعرفة.","النماذج القصيرة والمنظمة تزيد من نسب استكمال التوثيق.","اعتماد اللجنة يبني الثقة في المعرفة المشتركة.","التكييف يعمل بشكل أفضل عند إشراك صاحب المبادرة الأصلي مبكرًا."],
       lessonWorked:"دمج التوثيق ضمن مسار التكريم القائم شجّع على التوثيق المستمر.",
       lessonNotWorked:"كانت النماذج الأولى طويلة جدًا، ما ثبّط التقديم السريع.",
-      lessonRecommendation:"إبقاء نماذج التوثيق قصيرة ودمجها عند لحظة التكريم مباشرة، لا بعدها."
+      lessonRecommendation:"إبقاء نماذج التوثيق قصيرة ودمجها عند لحظة التكريم مباشرة، لا بعدها.",
+      adaptationConsiderations:"يُفضَّل أن تتوفر لدى المؤسسات الراغبة في تبني هذا الإطار آلية قائمة للتكريم أو مراجعة لجان يمكن البناء عليها. قد تحتاج المرافق الأصغر إلى دمج دوري اللجنة والفريق التقني. يُنصح بأن يبقى نموذج التوثيق في حدود صفحة واحدة للحفاظ على معدلات الإنجاز.",
+      adoptionHistory:[
+        {org:"مستشفى الأمل", note:"طوَّرها في الأصل Atab Said Al Habsi، خدمات التمريض.", type:"origin"},
+        {org:"مستشفى نزوى", note:"كيَّفها ونفَّذها قسم تحسين الجودة. السياق المحلي: فريق تمريض أصغر، ودمج مراجعة اللجنة والفريق التقني في خطوة واحدة.", outcome:"بلغ معدل استكمال التوثيق 71% في الربع الأول، وهو أقل قليلًا من تجربة مستشفى الأمل لكنه يمثل تحسنًا واضحًا مقارنة بالعملية غير المنظمة السابقة.", type:"adopted"}
+      ]
     }
   },
   {
@@ -1116,7 +1423,7 @@ const INITIATIVES = [
       summary:"A digital structured checklist embedded in the hospital system to standardize shift handover content.",
       problem:"Inconsistent shift handover practices led to information gaps between nursing teams at shift change.",
       intervention:"A digital structured checklist embedded in the hospital system standardized the content and sequence of handover communication.",
-      process:"Co-designed with frontline nurses, tested in two wards over six weeks, then reviewed and validated by the Recognition Committee before wider publication.",
+      process:"Co-designed with frontline nurses, tested in two wards over six weeks, then reviewed and validated by the Governorate Innovation Committee before wider publication.",
       outcomes:["More consistent handover documentation across shifts","Easier onboarding of new nursing staff","Validated and made available for cross-department sharing"],
       lessons:["Co-design with frontline nurses produced a checklist that fit real workflows.","Training time was underestimated for less digitally experienced staff.","Feedback loops during the pilot improved the final design."],
       lessonWorked:"Co-design with nurses produced a checklist that fit real workflows.",
@@ -1128,7 +1435,7 @@ const INITIATIVES = [
       summary:"قائمة تحقق رقمية منظمة مدمجة في نظام المستشفى لتوحيد محتوى تسليم المناوبات.",
       problem:"أدت ممارسات تسليم المناوبة غير المتسقة إلى فجوات معلوماتية بين فرق التمريض عند تبديل النوبة.",
       intervention:"قائمة تحقق رقمية منظمة مدمجة في نظام المستشفى وحّدت محتوى وتسلسل تواصل التسليم.",
-      process:"صُمِّمت بالتشارك مع الممرضين في الخطوط الأمامية، واختُبرت في جناحين على مدى ستة أسابيع، ثم راجعتها واعتمدتها لجنة التكريم قبل النشر الأوسع.",
+      process:"صُمِّمت بالتشارك مع الممرضين في الخطوط الأمامية، واختُبرت في جناحين على مدى ستة أسابيع، ثم راجعتها واعتمدتها لجنة الابتكار بالمحافظة قبل النشر الأوسع.",
       outcomes:["توثيق أكثر اتساقًا للتسليم بين النوبات","تسهيل إدماج طاقم التمريض الجدد","اعتمادها وإتاحتها للمشاركة بين الأقسام"],
       lessons:["التصميم المشترك مع الممرضين أنتج قائمة تحقق تناسب سير العمل الفعلي.","قُدِّر وقت التدريب بأقل من اللازم للموظفين الأقل خبرة رقميًا.","حلقات الملاحظات أثناء التجربة حسّنت التصميم النهائي."],
       lessonWorked:"التصميم المشترك مع الممرضين أنتج قائمة تحقق تناسب سير العمل الفعلي.",
@@ -1170,7 +1477,7 @@ const INITIATIVES = [
       summary:"A redesigned medication reconciliation workflow adding a structured cross-check step at transfer points.",
       problem:"Medication list discrepancies occurred during patient transfers between hospital units.",
       intervention:"A redesigned reconciliation workflow added a structured cross-check step at every transfer point, with clear ownership of each step.",
-      process:"Piloted jointly with pharmacy and nursing teams, validated by the Recognition Committee, and subsequently adapted for use by two additional hospitals.",
+      process:"Piloted jointly with pharmacy and nursing teams, validated by the Governorate Innovation Committee, and subsequently adapted for use by two additional hospitals.",
       outcomes:["Adopted at two additional hospital sites","Reduced duplication of reconciliation effort across teams","Referenced in onboarding and training materials"],
       lessons:["Cross-department pilots surface hidden workflow gaps.","The workflow was not initially integrated with the electronic health record.","Documentation must be kept current after each replication."],
       lessonWorked:"The cross-check step at transfer points reduced ambiguity in responsibility.",
@@ -1182,7 +1489,7 @@ const INITIATIVES = [
       summary:"سير عمل مُعاد تصميمه لمطابقة الأدوية يضيف خطوة تحقق منظمة عند نقاط النقل.",
       problem:"حدثت تباينات في قوائم الأدوية أثناء نقل المرضى بين وحدات المستشفى.",
       intervention:"أضاف سير العمل المعاد تصميمه خطوة تحقق منظمة عند كل نقطة نقل، مع تحديد واضح للمسؤولية عن كل خطوة.",
-      process:"جُرِّب بالتعاون مع فرق الصيدلة والتمريض، واعتمدته لجنة التكريم، ثم كُيِّف لاحقًا للاستخدام في مستشفيين إضافيين.",
+      process:"جُرِّب بالتعاون مع فرق الصيدلة والتمريض، واعتمدته لجنة الابتكار بالمحافظة، ثم كُيِّف لاحقًا للاستخدام في مستشفيين إضافيين.",
       outcomes:["اعتماده في موقعين إضافيين للمستشفى","تقليل ازدواجية جهد المطابقة بين الفرق","الإشارة إليه في مواد التوجيه والتدريب"],
       lessons:["التجارب المشتركة بين الأقسام تكشف فجوات خفية في سير العمل.","لم يكن سير العمل مدمجًا مبدئيًا مع السجل الصحي الإلكتروني.","يجب إبقاء التوثيق محدّثًا بعد كل عملية تكييف."],
       lessonWorked:"خطوة التحقق عند نقاط النقل قلّلت من الغموض في المسؤولية.",
@@ -1251,7 +1558,7 @@ const INITIATIVES = [
       summary:"A structured volunteer network with defined roles for sustained community health outreach.",
       problem:"Community outreach relied on ad hoc volunteer coordination with limited continuity between activities.",
       intervention:"A structured volunteer network with defined roles and a shared tracking approach was introduced to sustain outreach efforts.",
-      process:"Piloted in one wilayat, reviewed and validated by the Recognition Committee, and shared as a candidate for replication in other regions.",
+      process:"Piloted in one wilayat, reviewed and validated by the Governorate Innovation Committee, and shared as a candidate for replication in other regions.",
       outcomes:["Stronger continuity of community engagement activities","Validated and made available for adaptation","Referenced by two other regions exploring similar models"],
       lessons:["Community buy-in takes time to build.","Standardized tracking avoids duplicated coordination effort.","Local champions are essential to sustained participation."],
       lessonWorked:"Local champions strengthened community trust and participation.",
@@ -1263,7 +1570,7 @@ const INITIATIVES = [
       summary:"شبكة تطوع منظمة بأدوار محددة لاستدامة التوعية الصحية المجتمعية.",
       problem:"اعتمد التواصل المجتمعي على تنسيق تطوعي غير منظم بمحدودية في الاستمرارية بين الأنشطة.",
       intervention:"أُدخلت شبكة تطوع منظمة بأدوار محددة ونهج تتبع مشترك لاستدامة جهود التوعية.",
-      process:"جُرِّبت في ولاية واحدة، وراجعتها واعتمدتها لجنة التكريم، وشُورِكت كمرشحة للتكرار في مناطق أخرى.",
+      process:"جُرِّبت في ولاية واحدة، وراجعتها واعتمدتها لجنة الابتكار بالمحافظة، وشُورِكت كمرشحة للتكرار في مناطق أخرى.",
       outcomes:["استمرارية أقوى لأنشطة التواصل المجتمعي","اعتمادها وإتاحتها للتكييف","الإشارة إليها من منطقتين أخريين تستكشفان نماذج مماثلة"],
       lessons:["بناء ثقة المجتمع يستغرق وقتًا.","التتبع الموحد يتجنب ازدواجية جهد التنسيق.","القادة المحليون أساسيون لاستمرار المشاركة."],
       lessonWorked:"القادة المحليون عزّزوا ثقة المجتمع ومشاركته.",
@@ -1274,13 +1581,14 @@ const INITIATIVES = [
 ];
 
 const JOURNEY_STAGES = [
-  {num:1, en:{title:"Recognize", desc:"An employee or team's successful initiative is formally recognized, marking the starting point for potential organizational learning — not the end goal."}, ar:{title:"التكريم", desc:"يُكرَّم رسميًا نجاح مبادرة موظف أو فريق، ما يمثل نقطة البداية للتعلم المؤسسي المحتمل — وليس الهدف النهائي."}},
-  {num:2, en:{title:"Document", desc:"The initiative owner captures the method, context, and key steps behind the success using a simple, structured template."}, ar:{title:"التوثيق", desc:"يوثق صاحب المبادرة الأسلوب والسياق والخطوات الأساسية وراء النجاح باستخدام نموذج بسيط ومنظم."}},
-  {num:3, en:{title:"Review & Validate", desc:"The Recognition Committee reviews the documented evidence, checks for consistency and clarity, and confirms the initiative's value for wider sharing."}, ar:{title:"المراجعة والاعتماد", desc:"تراجع لجنة التكريم الأدلة الموثقة، وتتحقق من الاتساق والوضوح، وتؤكد قيمة المبادرة للمشاركة الأوسع."}},
-  {num:4, en:{title:"Make Visible", desc:"Validated knowledge is published to the organization-wide library, becoming searchable and discoverable by every department."}, ar:{title:"الإتاحة والظهور", desc:"تُنشر المعرفة المعتمدة في المكتبة المؤسسية العامة، لتصبح قابلة للبحث والاكتشاف من قبل كل قسم."}},
-  {num:5, en:{title:"Adapt", desc:"Other departments request adaptation guidance, working directly with the original owner to fit the knowledge to their own local context."}, ar:{title:"التكييف", desc:"تطلب أقسام أخرى إرشادًا للتكييف، بالعمل مباشرة مع صاحب المبادرة الأصلي لملاءمة المعرفة لسياقها المحلي."}},
-  {num:6, en:{title:"Monitor & Learn", desc:"Department managers track how the adapted initiative performs locally, capturing new lessons as they emerge."}, ar:{title:"المتابعة والتعلم", desc:"يتابع مديرو الأقسام أداء المبادرة المكيَّفة محليًا، ويوثقون دروسًا جديدة كلما ظهرت."}},
-  {num:7, en:{title:"Continuous Improvement", desc:"Insights and lessons feed back into organizational strategy and future initiatives — closing the loop and starting the cycle again."}, ar:{title:"التحسين المستمر", desc:"تُغذّي الرؤى والدروس المستفادة الاستراتيجية المؤسسية والمبادرات المستقبلية — لتُغلق الحلقة وتبدأ الدورة من جديد."}}
+  {num:1, en:{title:"Register", desc:"An employee submits a new initiative through the registration form — after first searching the library to confirm it does not duplicate an existing one."}, ar:{title:"التسجيل", desc:"يسجّل الموظف مبادرة جديدة عبر نموذج التسجيل، بعد التأكد أولاً بالبحث في المكتبة من عدم تكرارها مع مبادرة قائمة."}},
+  {num:2, en:{title:"Validate", desc:"The Governorate Innovation Committee reviews the submission, requests clarification where needed, and validates it for publication."}, ar:{title:"الاعتماد", desc:"تراجع لجنة الابتكار بالمحافظة المبادرة المقدَّمة، وتطلب توضيحات عند الحاجة، وتعتمدها للنشر."}},
+  {num:3, en:{title:"Share", desc:"Validated knowledge is classified and published to the shared library, making it visible and searchable across the organization."}, ar:{title:"المشاركة", desc:"تُصنَّف المعرفة المعتمدة وتُنشر في المكتبة المشتركة، لتصبح مرئية وقابلة للبحث على مستوى المؤسسة."}},
+  {num:4, en:{title:"Discover", desc:"Employees elsewhere search the library before starting similar work, discovering initiatives that may already address their need."}, ar:{title:"الاكتشاف", desc:"يبحث الموظفون في جهات أخرى في المكتبة قبل بدء عمل مماثل، فيكتشفون مبادرات قد تعالج حاجتهم بالفعل."}},
+  {num:5, en:{title:"Adopt / Adapt", desc:"An interested institution requests adoption or adaptation, describing its local context to the original owner."}, ar:{title:"التبنّي / التكييف", desc:"تطلب مؤسسة مهتمة تبنّي المبادرة أو تكييفها، موضحةً سياقها المحلي لصاحب المبادرة الأصلي."}},
+  {num:6, en:{title:"Implement", desc:"The adopting institution implements the initiative locally, adjusting it to fit its own resources and constraints."}, ar:{title:"التنفيذ", desc:"تنفّذ المؤسسة المتبنية المبادرة محليًا، وتُكيّفها بما يلائم مواردها وظروفها الخاصة."}},
+  {num:7, en:{title:"Capture New Lessons", desc:"Outcomes and new lessons from the adopting institution are recorded and added to the initiative's adoption history, with attribution preserved."}, ar:{title:"توثيق الدروس الجديدة", desc:"تُسجَّل النتائج والدروس الجديدة من المؤسسة المتبنية وتُضاف إلى سجل تبنّي المبادرة، مع الحفاظ على نسبة الفضل للمصدر الأصلي."}},
+  {num:8, en:{title:"Continuous Organizational Learning", desc:"Accumulated lessons from every adoption feed back into organizational strategy and future initiatives — closing the loop and starting the cycle again."}, ar:{title:"التعلم المؤسسي المستمر", desc:"تُغذّي الدروس المتراكمة من كل عملية تبنٍّ الاستراتيجية المؤسسية والمبادرات المستقبلية — لتُغلق الحلقة وتبدأ الدورة من جديد."}}
 ];
 
 const RESOURCE_TYPES = [
@@ -1388,6 +1696,7 @@ function setLanguage(lang){
   if(activePage==='page-bestpractices') renderBestPractices();
   if(activePage==='page-lessons') renderLessons();
   if(activePage==='page-toolkit') renderToolkit();
+  if(activePage==='page-register') renderRegisterSearch();
   if(activePage==='page-detail' && currentDetailId) openDetail(currentDetailId, true);
   document.querySelectorAll('.nav-item[data-page]').forEach(n=>{
     n.classList.toggle('active', n.getAttribute('data-page')===activePage);
@@ -1418,6 +1727,7 @@ function navigate(pageId){
   if(pageId==='page-toolkit') renderToolkit();
   if(pageId==='page-journey' && !document.querySelector('.journey-node')) renderJourney();
   if(pageId==='page-indicators') renderIndicators();
+  if(pageId==='page-register'){ showRegisterSearch(); renderRegisterSearch(); }
 }
 window.addEventListener('resize', ()=>{
   if(document.getElementById('page-dashboard').classList.contains('active')) renderBarChart('deptChart', localizedDeptReuse(), '#0B2545');
@@ -1425,13 +1735,53 @@ window.addEventListener('resize', ()=>{
 });
 
 /* ======================= DASHBOARD ======================= */
+const PURPOSE_ICONS = [
+  'M9 12l2 2 4-4M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z',
+  'M11 19a8 8 0 1 0 0-16 8 8 0 0 0 0 16Zm10 2-4.35-4.35',
+  'M9 5H5a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-4M18 2l4 4-10 10H8v-4L18 2Z',
+  'M12 2 3 7v6c0 5 4 9 9 9s9-4 9-9V7l-9-5Z',
+  'M11 19a8 8 0 1 0 0-16 8 8 0 0 0 0 16Zm10 2-4.35-4.35M11 8v6M8 11h6',
+  'M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.4-3.4a5 5 0 0 1-6.4 6.4l-6.6 6.6a2 2 0 0 1-2.8-2.8l6.6-6.6a5 5 0 0 1 6.4-6.4l-3.4 3.4Z',
+  'M9 12l2 2 4-4M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z',
+  'M3 3v18h18M7 15l4-4 3 3 5-6',
+  'M4.9 4.9l2.8 2.8M16.3 16.3l2.8 2.8M2 12h4M18 12h4M4.9 19.1l2.8-2.8M16.3 7.7l2.8-2.8M12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8Z'
+];
+function renderPurposeCards(){
+  const el = document.getElementById('purposeGrid');
+  if(!el) return;
+  el.innerHTML = [1,2,3,4,5,6,7,8,9].map((n,idx)=>`
+    <div class="purpose-card">
+      <div class="p-icon">${icon(PURPOSE_ICONS[idx])}</div>
+      <div class="p-text">${t('purpose'+n)}</div>
+    </div>`).join('');
+}
+function renderCostPanel(){
+  const stats = [
+    {label:t('costStat1'), value:6}, {label:t('costStat2'), value:LANG==='ar' ? '≈ 480' : '≈ 480'}, {label:t('costStat3'), value:LANG==='ar' ? '≈ 9,600' : '≈ 9,600'}
+  ];
+  const el = document.getElementById('costStats');
+  if(el){
+    el.innerHTML = stats.map(s=>`
+      <div class="stat-card">
+        <div class="value" style="font-size:20px;">${s.value}</div>
+        <div class="label">${s.label}</div>
+      </div>`).join('');
+  }
+  const f = document.getElementById('costFormula');
+  if(f) f.textContent = t('costFormulaText');
+}
 function renderDashboard(){
+  renderPurposeCards();
+  renderCostPanel();
   const stats = [
     {label:t('statRecognized'), value:32, icon:'M12 2l2.6 6.6L21 9.3l-5 4.6 1.4 6.9L12 17.6 6.6 20.8 8 13.9 3 9.3l6.4-.7Z'},
     {label:t('statValidated'), value:14, icon:'M9 12l2 2 4-4M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z'},
     {label:t('statBestPractices'), value:9, icon:'M4 19.5A2.5 2.5 0 0 1 6.5 17H20M4 4.5A2.5 2.5 0 0 1 6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15Z'},
     {label:t('statReplicated'), value:6, icon:'M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.4-3.4a5 5 0 0 1-6.4 6.4l-6.6 6.6a2 2 0 0 1-2.8-2.8l6.6-6.6a5 5 0 0 1 6.4-6.4l-3.4 3.4Z'},
-    {label:t('statLessons'), value:27, icon:'M12 2v4M12 18v4M4.9 4.9l2.8 2.8M16.3 16.3l2.8 2.8M2 12h4M18 12h4M4.9 19.1l2.8-2.8M16.3 7.7l2.8-2.8'}
+    {label:t('statLessons'), value:27, icon:'M12 2v4M12 18v4M4.9 4.9l2.8 2.8M16.3 16.3l2.8 2.8M2 12h4M18 12h4M4.9 19.1l2.8-2.8M16.3 7.7l2.8-2.8'},
+    {label:t('statAdoptionRequests'), value:11, icon:'M17 20h5v-2a4 4 0 0 0-3-3.87M9 20H4v-2a4 4 0 0 1 3-3.87M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8Zm-4 8v-1a4 4 0 0 1 8 0v1'},
+    {label:t('statInstitutions'), value:5, icon:'M3 21h18M5 21V7l7-4 7 4v14M9 21v-6h6v6'},
+    {label:t('statDuplicationAvoided'), value:6, icon:'M9 12l2 2 4-4M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z'}
   ];
   document.getElementById('dashStats').innerHTML = stats.map(s=>`
     <div class="stat-card">
@@ -1529,6 +1879,12 @@ function openDetail(id, skipNav){
   currentDetailId = id;
   const i = getInitiative(id);
   const c = L(i);
+  document.getElementById('detailDemoRibbon').innerHTML = i.demoExample ? `
+    <div class="demo-example-ribbon">
+      <span class="badge badge-demo-example">${t('demoExampleLabel')}</span>
+      <span class="badge badge-demo-example">${t('approvedLabel')}</span>
+      <span>${t('demoExampleRibbonText')}</span>
+    </div>` : '';
   document.getElementById('detailStatusRow').innerHTML = i.statusKeys.map(k=>`<span class="badge ${statusBadgeClass(k)}" style="margin-right:6px;">${sName(k)}</span>`).join('');
   document.getElementById('detailTitle').textContent = c.title;
   document.getElementById('detailOwnerRow').innerHTML = `
@@ -1542,6 +1898,14 @@ function openDetail(id, skipNav){
   document.getElementById('detailProcess').textContent = c.process;
   document.getElementById('detailOutcomes').innerHTML = c.outcomes.map(o=>`<li>${o}</li>`).join('');
   document.getElementById('detailLessons').innerHTML = c.lessons.map(l=>`<li>${l}</li>`).join('');
+  document.getElementById('detailAdaptation').textContent = c.adaptationConsiderations || t('noAdaptationNote');
+  const hist = c.adoptionHistory || [];
+  document.getElementById('detailHistory').innerHTML = hist.length ? hist.map(h=>`
+    <div class="history-item">
+      <div class="h-attrib">${h.type==='origin' ? t('originallyDeveloped') : t('adaptedImplementedBy')} — ${h.org}</div>
+      <div class="h-meta">${h.note}</div>
+      ${h.outcome ? `<div class="h-outcome">${t('outcomeLabel')} ${h.outcome}</div>` : ''}
+    </div>`).join('') : `<div class="empty-state" style="padding:16px;">${t('noHistoryNote')}</div>`;
   document.getElementById('detailResources').innerHTML = RESOURCE_TYPES.map(r=>`
     <div class="resource-card" onclick="openResource('${r.key}')">
       ${icon(r.icon)}
@@ -1667,6 +2031,74 @@ function renderToolkit(){
     </div>`).join('');
   const avail = INITIATIVES.filter(i=>i.statusKeys.includes('availableAdaptation'));
   document.getElementById('toolkitInitiatives').innerHTML = avail.map(initiativeCardHTML).join('');
+}
+
+/* ======================= REGISTER NEW INITIATIVE ======================= */
+function showRegisterSearch(){
+  const s = document.getElementById('regSearchView'), f = document.getElementById('regFormView');
+  if(s) s.style.display = '';
+  if(f) f.style.display = 'none';
+}
+function showRegisterForm(){
+  const s = document.getElementById('regSearchView'), f = document.getElementById('regFormView');
+  if(s) s.style.display = 'none';
+  if(f) f.style.display = '';
+  renderWorkflowStepper(0);
+  document.getElementById('registerSuccess')?.classList.remove('show');
+  document.getElementById('registerForm')?.reset();
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+function renderRegisterSearch(){
+  const box = document.getElementById('regSearch');
+  const search = (box && box.value || '').toLowerCase();
+  const countEl = document.getElementById('regResultCount');
+  const listEl = document.getElementById('regResultsList');
+  if(!listEl) return;
+  if(!search){
+    if(countEl) countEl.textContent = '';
+    listEl.innerHTML = '';
+    return;
+  }
+  const results = INITIATIVES.filter(i=>{
+    const c = L(i);
+    return c.title.toLowerCase().includes(search) || c.summary.toLowerCase().includes(search) || dName(i.deptKey).toLowerCase().includes(search) || cName(i.catKeys[0]||'').toLowerCase().includes(search);
+  });
+  if(countEl) countEl.textContent = results.length ? STR[LANG].regResultsFound(results.length) : t('regNoResults');
+  listEl.innerHTML = results.map(i=>{
+    const c = L(i);
+    return `
+    <div class="search-result-card">
+      <div>
+        <div class="sr-title">${c.title}</div>
+        <div class="sr-meta">${dName(i.deptKey)} · ${t('ownerLabel')} ${c.owner}</div>
+      </div>
+      <div class="search-result-actions">
+        <button class="btn btn-outline btn-sm" onclick="openDetail(${i.id})">${t('btnViewInitiative')}</button>
+        <button class="btn btn-gold btn-sm" onclick="openAdaptationModal(${i.id})">${t('btnAdoptInitiative')}</button>
+      </div>
+    </div>`;
+  }).join('');
+}
+function renderWorkflowStepper(activeIdx){
+  const steps = [t('wfStep1'), t('wfStep2'), t('wfStep3'), t('wfStep4'), t('wfStep5'), t('wfStep6'), t('wfStep7')];
+  const el = document.getElementById('workflowStepper');
+  if(!el) return;
+  el.innerHTML = steps.map((label, idx)=>`
+    <div class="wf-step ${idx < activeIdx ? 'done' : ''} ${idx===activeIdx ? 'current' : ''}">
+      <div class="wf-circle">${idx+1}</div>
+      <div class="wf-label">${label}</div>
+    </div>`).join('');
+}
+function submitRegisterForm(e){
+  e.preventDefault();
+  document.getElementById('registerSuccess').classList.add('show');
+  renderWorkflowStepper(1);
+  return false;
+}
+function submitOutcomeForm(e){
+  e.preventDefault();
+  document.getElementById('outcomeSuccess').classList.add('show');
+  return false;
 }
 
 /* ======================= MODALS ======================= */
