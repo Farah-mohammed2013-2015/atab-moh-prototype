@@ -1,0 +1,1727 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>National Organizational Knowledge Platform — Ministry of Health, Oman (Demo)</title>
+<style>
+:root{
+  --navy:#0B2545;
+  --navy-dark:#071A33;
+  --navy-light:#3A5A85;
+  --navy-tint:#E7ECF3;
+  --white:#FFFFFF;
+  --gray-50:#F6F7F9;
+  --gray-100:#EEF1F4;
+  --gray-200:#E2E6EB;
+  --gray-300:#CDD4DC;
+  --gray-400:#9AA5B1;
+  --gray-600:#5B6673;
+  --gray-800:#2E3642;
+  --gold:#C9A227;
+  --gold-dark:#A9861A;
+  --gold-tint:#F4EACB;
+  --shadow:0 2px 10px rgba(11,37,69,0.08);
+  --shadow-lg:0 8px 28px rgba(11,37,69,0.14);
+  --radius:10px;
+}
+*{box-sizing:border-box;margin:0;padding:0;}
+body{
+  font-family:'Segoe UI',-apple-system,BlinkMacSystemFont,Roboto,Arial,sans-serif;
+  background:var(--gray-50);
+  color:var(--gray-800);
+  -webkit-font-smoothing:antialiased;
+}
+a{color:inherit;text-decoration:none;}
+button{font-family:inherit;cursor:pointer;}
+ul{list-style:none;}
+
+/* ---------- Layout ---------- */
+.app{display:flex;min-height:100vh;}
+
+/* Sidebar */
+.sidebar{
+  width:250px;
+  background:linear-gradient(180deg,var(--navy) 0%, var(--navy-dark) 100%);
+  color:var(--white);
+  display:flex;flex-direction:column;
+  position:fixed;top:0;left:0;bottom:0;
+  z-index:50;
+}
+.sidebar-brand{
+  padding:22px 20px 18px 20px;
+  border-bottom:1px solid rgba(255,255,255,0.12);
+}
+.sidebar-brand .crest{
+  width:38px;height:38px;border-radius:50%;
+  background:var(--gold);
+  display:flex;align-items:center;justify-content:center;
+  color:var(--navy-dark);font-weight:700;font-size:15px;
+  margin-bottom:10px;
+}
+.sidebar-brand h1{
+  font-size:14.5px;line-height:1.35;font-weight:700;color:var(--white);
+}
+.sidebar-brand p{
+  font-size:11px;color:var(--gold-tint);opacity:0.85;margin-top:4px;letter-spacing:.3px;
+}
+.nav-list{flex:1;padding:14px 10px;overflow-y:auto;}
+.nav-item{
+  display:flex;align-items:center;gap:10px;
+  padding:10px 12px;margin-bottom:2px;
+  border-radius:8px;font-size:13.5px;font-weight:500;
+  color:rgba(255,255,255,0.78);
+  border-left:3px solid transparent;
+  transition:background .15s, color .15s;
+}
+.nav-item svg{width:17px;height:17px;flex-shrink:0;opacity:.85;}
+.nav-item:hover{background:rgba(255,255,255,0.06);color:var(--white);}
+.nav-item.active{
+  background:rgba(201,162,39,0.14);
+  color:var(--white);
+  border-left:3px solid var(--gold);
+  font-weight:600;
+}
+.sidebar-footer{
+  padding:14px 10px 16px 10px;
+  border-top:1px solid rgba(255,255,255,0.12);
+}
+.sidebar-footer .nav-item{color:rgba(255,255,255,0.85);}
+.sidebar-footer .tag{
+  font-size:10px;color:rgba(255,255,255,0.45);
+  padding:8px 12px 0 12px;letter-spacing:.4px;
+}
+
+/* Main */
+.main{margin-left:250px;flex:1;display:flex;flex-direction:column;min-height:100vh;}
+.topbar{
+  background:var(--white);
+  border-bottom:1px solid var(--gray-200);
+  padding:14px 28px;
+  display:flex;align-items:center;justify-content:space-between;
+  gap:20px;position:sticky;top:0;z-index:40;
+}
+.topbar .search-wrap{
+  flex:1;max-width:560px;position:relative;
+}
+.topbar .search-wrap svg{
+  position:absolute;left:14px;top:50%;transform:translateY(-50%);
+  width:16px;height:16px;color:var(--gray-400);
+}
+.topbar input[type="text"], .topbar input[type="search"]{
+  width:100%;padding:10px 14px 10px 38px;
+  border:1px solid var(--gray-200);border-radius:8px;
+  background:var(--gray-50);font-size:13.5px;color:var(--gray-800);
+  outline:none;transition:border-color .15s;
+}
+.topbar input:focus{border-color:var(--navy-light);background:var(--white);}
+.topbar-right{display:flex;align-items:center;gap:16px;flex-shrink:0;}
+.demo-pill{
+  font-size:10.5px;font-weight:700;letter-spacing:.4px;color:var(--gold-dark);
+  background:var(--gold-tint);padding:6px 10px;border-radius:20px;
+  border:1px solid var(--gold);white-space:nowrap;
+}
+.user-chip{
+  display:flex;align-items:center;gap:8px;font-size:12.5px;color:var(--gray-600);
+}
+.user-chip .avatar{
+  width:30px;height:30px;border-radius:50%;background:var(--navy);color:var(--white);
+  display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;
+}
+
+.content{padding:26px 28px 60px 28px;flex:1;}
+.page{display:none;animation:fadeIn .25s ease;}
+.page.active{display:block;}
+@keyframes fadeIn{from{opacity:0;transform:translateY(6px);}to{opacity:1;transform:translateY(0);}}
+
+.page-header{margin-bottom:22px;}
+.page-header .eyebrow{
+  font-size:11px;font-weight:700;letter-spacing:.6px;text-transform:uppercase;
+  color:var(--gold-dark);margin-bottom:6px;
+}
+.page-header h2{font-size:23px;font-weight:700;color:var(--navy);margin-bottom:6px;}
+.page-header p{font-size:13.5px;color:var(--gray-600);max-width:720px;line-height:1.55;}
+
+footer.app-footer{
+  text-align:center;font-size:11.5px;color:var(--gray-400);
+  padding:16px 20px 22px 20px;border-top:1px solid var(--gray-200);
+  background:var(--white);
+}
+
+/* ---------- Cards / Grid ---------- */
+.grid{display:grid;gap:16px;}
+.grid-5{grid-template-columns:repeat(5,1fr);}
+.grid-4{grid-template-columns:repeat(4,1fr);}
+.grid-3{grid-template-columns:repeat(3,1fr);}
+.grid-2{grid-template-columns:repeat(2,1fr);}
+@media(max-width:1300px){.grid-5{grid-template-columns:repeat(3,1fr);}.grid-4{grid-template-columns:repeat(2,1fr);}}
+
+.stat-card{
+  background:var(--white);border:1px solid var(--gray-200);border-radius:var(--radius);
+  padding:18px 18px 16px 18px;box-shadow:var(--shadow);
+  position:relative;overflow:hidden;
+}
+.stat-card::before{
+  content:"";position:absolute;top:0;left:0;bottom:0;width:4px;background:var(--gold);
+}
+.stat-card .icon-wrap{
+  width:36px;height:36px;border-radius:8px;background:var(--navy-tint);
+  display:flex;align-items:center;justify-content:center;margin-bottom:12px;
+}
+.stat-card .icon-wrap svg{width:18px;height:18px;color:var(--navy);}
+.stat-card .value{font-size:26px;font-weight:800;color:var(--navy);line-height:1;}
+.stat-card .label{font-size:12px;color:var(--gray-600);margin-top:6px;font-weight:500;}
+
+.panel{
+  background:var(--white);border:1px solid var(--gray-200);border-radius:var(--radius);
+  padding:20px;box-shadow:var(--shadow);
+}
+.panel h3{font-size:15px;font-weight:700;color:var(--navy);margin-bottom:4px;}
+.panel .sub{font-size:12px;color:var(--gray-600);margin-bottom:16px;}
+
+.init-card{
+  background:var(--white);border:1px solid var(--gray-200);border-radius:var(--radius);
+  padding:16px;box-shadow:var(--shadow);display:flex;flex-direction:column;gap:10px;
+  transition:box-shadow .15s, transform .15s;
+}
+.init-card:hover{box-shadow:var(--shadow-lg);transform:translateY(-2px);}
+.init-card .top-row{display:flex;justify-content:space-between;align-items:flex-start;gap:8px;}
+.init-card h4{font-size:14.5px;font-weight:700;color:var(--navy);line-height:1.35;}
+.init-card .meta{font-size:11.5px;color:var(--gray-600);}
+.init-card .cats{display:flex;flex-wrap:wrap;gap:6px;margin-top:2px;}
+.pill{
+  font-size:10.5px;font-weight:600;padding:3px 9px;border-radius:20px;
+  background:var(--gray-100);color:var(--gray-600);white-space:nowrap;
+}
+.badge{
+  font-size:10px;font-weight:700;padding:4px 10px;border-radius:20px;letter-spacing:.2px;white-space:nowrap;
+}
+.badge-recognized{background:var(--gray-200);color:var(--gray-800);}
+.badge-review{background:var(--gray-100);color:var(--navy);border:1px dashed var(--navy-light);}
+.badge-validated{background:var(--navy);color:var(--white);}
+.badge-adapt{background:var(--gold);color:var(--navy-dark);}
+.badge-implemented{background:var(--navy-light);color:var(--white);}
+
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:7px;
+  padding:9px 16px;border-radius:8px;font-size:12.5px;font-weight:700;
+  border:1px solid transparent;transition:opacity .15s, background .15s;
+}
+.btn-primary{background:var(--navy);color:var(--white);}
+.btn-primary:hover{background:var(--navy-dark);}
+.btn-gold{background:var(--gold);color:var(--navy-dark);}
+.btn-gold:hover{background:var(--gold-dark);color:var(--white);}
+.btn-outline{background:var(--white);color:var(--navy);border:1px solid var(--gray-300);}
+.btn-outline:hover{border-color:var(--navy);}
+.btn-block{width:100%;}
+.btn-sm{padding:7px 12px;font-size:11.5px;}
+
+/* Dashboard chart + recent */
+.chart-wrap{height:260px;}
+.recent-row{
+  display:flex;justify-content:space-between;align-items:center;
+  padding:12px 0;border-bottom:1px solid var(--gray-100);
+}
+.recent-row:last-child{border-bottom:none;}
+.recent-row .r-title{font-size:13px;font-weight:600;color:var(--navy);}
+.recent-row .r-meta{font-size:11.5px;color:var(--gray-600);margin-top:2px;}
+
+/* ---------- Filters ---------- */
+.filter-bar{
+  display:flex;flex-wrap:wrap;gap:10px;background:var(--white);
+  border:1px solid var(--gray-200);border-radius:var(--radius);
+  padding:14px;margin-bottom:18px;align-items:center;box-shadow:var(--shadow);
+}
+.filter-bar .search-field{flex:1;min-width:220px;position:relative;}
+.filter-bar .search-field svg{position:absolute;left:12px;top:50%;transform:translateY(-50%);width:15px;height:15px;color:var(--gray-400);}
+.filter-bar input[type="text"]{
+  width:100%;padding:9px 12px 9px 34px;border:1px solid var(--gray-200);border-radius:7px;
+  font-size:13px;background:var(--gray-50);outline:none;
+}
+.filter-bar select{
+  padding:9px 10px;border:1px solid var(--gray-200);border-radius:7px;font-size:12.5px;
+  background:var(--gray-50);color:var(--gray-800);outline:none;min-width:150px;
+}
+.result-count{font-size:12px;color:var(--gray-600);margin-bottom:12px;}
+
+/* ---------- Detail Page ---------- */
+.detail-hero{
+  background:linear-gradient(120deg,var(--navy) 0%, var(--navy-dark) 100%);
+  border-radius:var(--radius);padding:26px 28px;color:var(--white);margin-bottom:20px;
+  position:relative;overflow:hidden;
+}
+.detail-hero::after{
+  content:"";position:absolute;right:-40px;top:-40px;width:180px;height:180px;border-radius:50%;
+  background:rgba(201,162,39,0.12);
+}
+.detail-hero .back-link{font-size:12px;color:var(--gold-tint);opacity:.85;margin-bottom:10px;display:inline-block;}
+.detail-hero h2{font-size:22px;font-weight:800;margin-bottom:10px;max-width:760px;line-height:1.3;}
+.detail-hero .owner-row{display:flex;flex-wrap:wrap;gap:18px;font-size:12.5px;color:rgba(255,255,255,0.85);margin-bottom:14px;}
+.detail-hero .owner-row b{color:var(--white);font-weight:700;}
+.detail-hero .cats{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:16px;}
+.detail-hero .cats .pill{background:rgba(255,255,255,0.14);color:var(--white);}
+.detail-hero .actions{display:flex;flex-wrap:wrap;gap:10px;}
+
+.section-block{
+  background:var(--white);border:1px solid var(--gray-200);border-radius:var(--radius);
+  padding:20px 22px;margin-bottom:16px;box-shadow:var(--shadow);
+}
+.section-block .s-label{
+  display:flex;align-items:center;gap:9px;margin-bottom:10px;
+}
+.section-block .s-letter{
+  width:26px;height:26px;border-radius:6px;background:var(--navy-tint);color:var(--navy);
+  font-size:12px;font-weight:800;display:flex;align-items:center;justify-content:center;flex-shrink:0;
+}
+.section-block h3{font-size:14.5px;font-weight:700;color:var(--navy);}
+.section-block p{font-size:13px;color:var(--gray-800);line-height:1.65;}
+.section-block ul{margin-top:6px;}
+.section-block ul li{
+  font-size:13px;color:var(--gray-800);line-height:1.6;padding-left:18px;position:relative;margin-bottom:6px;
+}
+.section-block ul li::before{
+  content:"";position:absolute;left:0;top:8px;width:6px;height:6px;border-radius:50%;background:var(--gold);
+}
+
+.resource-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;}
+@media(max-width:1100px){.resource-grid{grid-template-columns:repeat(2,1fr);}}
+.resource-card{
+  border:1px solid var(--gray-200);border-radius:9px;padding:14px;background:var(--gray-50);
+  display:flex;flex-direction:column;gap:8px;transition:border-color .15s, background .15s;
+}
+.resource-card:hover{border-color:var(--gold);background:var(--gold-tint);}
+.resource-card svg{width:20px;height:20px;color:var(--navy);}
+.resource-card .r-name{font-size:12.5px;font-weight:700;color:var(--navy);}
+.resource-card .r-sub{font-size:11px;color:var(--gray-600);}
+
+/* ---------- Modal ---------- */
+.modal-overlay{
+  display:none;position:fixed;inset:0;background:rgba(7,26,51,0.55);
+  z-index:200;align-items:center;justify-content:center;padding:20px;
+}
+.modal-overlay.open{display:flex;}
+.modal{
+  background:var(--white);border-radius:12px;max-width:520px;width:100%;
+  max-height:88vh;overflow-y:auto;box-shadow:var(--shadow-lg);
+}
+.modal-head{
+  padding:18px 22px;border-bottom:1px solid var(--gray-200);
+  display:flex;justify-content:space-between;align-items:flex-start;
+  position:sticky;top:0;background:var(--white);border-radius:12px 12px 0 0;
+}
+.modal-head h3{font-size:15.5px;font-weight:800;color:var(--navy);}
+.modal-head p{font-size:11.5px;color:var(--gray-600);margin-top:3px;}
+.modal-close{
+  background:var(--gray-100);border:none;width:26px;height:26px;border-radius:50%;
+  color:var(--gray-600);font-size:14px;line-height:1;flex-shrink:0;
+}
+.modal-body{padding:20px 22px 24px 22px;}
+.form-group{margin-bottom:14px;}
+.form-group label{display:block;font-size:12px;font-weight:700;color:var(--gray-800);margin-bottom:5px;}
+.form-group input, .form-group textarea, .form-group select{
+  width:100%;padding:10px 12px;border:1px solid var(--gray-200);border-radius:7px;
+  font-size:13px;font-family:inherit;outline:none;background:var(--gray-50);color:var(--gray-800);
+}
+.form-group input:focus, .form-group textarea:focus, .form-group select:focus{border-color:var(--navy-light);background:var(--white);}
+.form-group textarea{resize:vertical;min-height:70px;}
+.form-note{
+  background:var(--navy-tint);border-radius:7px;padding:10px 12px;font-size:11.5px;color:var(--navy);
+  margin-bottom:14px;line-height:1.5;
+}
+.success-msg{
+  display:none;background:#EAF3EC;border:1px solid #B7DAC0;color:#2E7D5B;
+  padding:12px 14px;border-radius:8px;font-size:12.5px;font-weight:600;margin-top:10px;
+}
+.success-msg.show{display:block;}
+
+/* ---------- Knowledge Journey ---------- */
+.journey-wrap{display:flex;gap:26px;align-items:flex-start;flex-wrap:wrap;}
+.journey-circle-box{
+  position:relative;width:460px;height:460px;flex-shrink:0;margin:0 auto;
+}
+.journey-node{
+  position:absolute;width:96px;height:96px;margin-left:-48px;margin-top:-48px;
+  border-radius:50%;background:var(--white);border:2px solid var(--navy-light);
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  text-align:center;cursor:pointer;transition:all .18s;box-shadow:var(--shadow);padding:6px;
+}
+.journey-node .n-num{
+  font-size:10px;font-weight:800;color:var(--gold-dark);letter-spacing:.5px;
+}
+.journey-node .n-title{font-size:11px;font-weight:700;color:var(--navy);line-height:1.25;margin-top:2px;}
+.journey-node:hover{border-color:var(--gold);transform:scale(1.05);}
+.journey-node.active{
+  background:var(--navy);border-color:var(--gold);
+}
+.journey-node.active .n-title{color:var(--white);}
+.journey-node.active .n-num{color:var(--gold);}
+.journey-center{
+  position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);
+  width:150px;height:150px;border-radius:50%;
+  background:var(--gold-tint);border:2px dashed var(--gold);
+  display:flex;align-items:center;justify-content:center;text-align:center;
+  font-size:11.5px;font-weight:800;color:var(--navy);padding:14px;line-height:1.35;
+}
+.journey-detail{
+  flex:1;min-width:280px;background:var(--white);border:1px solid var(--gray-200);
+  border-radius:var(--radius);padding:22px;box-shadow:var(--shadow);align-self:stretch;
+}
+.journey-detail .jd-num{
+  display:inline-flex;align-items:center;justify-content:center;width:34px;height:34px;
+  border-radius:8px;background:var(--navy);color:var(--gold);font-weight:800;font-size:14px;margin-bottom:12px;
+}
+.journey-detail h3{font-size:17px;font-weight:800;color:var(--navy);margin-bottom:10px;}
+.journey-detail p{font-size:13.5px;color:var(--gray-800);line-height:1.7;}
+.journey-arrow-note{
+  margin-top:18px;padding-top:14px;border-top:1px solid var(--gray-100);
+  font-size:11.5px;color:var(--gray-600);line-height:1.5;
+}
+
+/* ---------- Success Indicators ---------- */
+.progress-row{margin-bottom:16px;}
+.progress-row .pr-top{display:flex;justify-content:space-between;font-size:12.5px;margin-bottom:6px;}
+.progress-row .pr-top b{color:var(--navy);}
+.progress-track{height:9px;border-radius:6px;background:var(--gray-100);overflow:hidden;}
+.progress-fill{height:100%;background:linear-gradient(90deg,var(--navy) 0%, var(--navy-light) 100%);border-radius:6px;}
+.progress-fill.gold{background:linear-gradient(90deg,var(--gold-dark) 0%, var(--gold) 100%);}
+
+/* ---------- Governance ---------- */
+.gov-flow{display:flex;flex-direction:column;align-items:center;gap:4px;}
+.gov-tier{
+  width:100%;max-width:640px;background:var(--white);border:1px solid var(--gray-200);
+  border-radius:var(--radius);padding:16px 22px;box-shadow:var(--shadow);
+  display:flex;align-items:center;gap:16px;
+}
+.gov-tier .g-icon{
+  width:44px;height:44px;border-radius:10px;background:var(--navy-tint);flex-shrink:0;
+  display:flex;align-items:center;justify-content:center;
+}
+.gov-tier .g-icon svg{width:22px;height:22px;color:var(--navy);}
+.gov-tier h4{font-size:14px;font-weight:800;color:var(--navy);margin-bottom:4px;}
+.gov-tier .g-tags{display:flex;flex-wrap:wrap;gap:6px;}
+.gov-tier .g-tags span{font-size:10.5px;color:var(--gray-600);background:var(--gray-100);padding:3px 9px;border-radius:20px;}
+.gov-tier.top{border-color:var(--gold);background:linear-gradient(90deg,var(--white) 0%,var(--gold-tint) 100%);}
+.gov-arrow{font-size:20px;color:var(--gray-400);margin:2px 0;}
+.gov-caption{max-width:640px;text-align:center;font-size:12px;color:var(--gray-600);margin-top:14px;line-height:1.6;}
+
+/* Lessons */
+.lesson-card{
+  background:var(--white);border:1px solid var(--gray-200);border-radius:var(--radius);
+  padding:18px;box-shadow:var(--shadow);margin-bottom:14px;
+}
+.lesson-card .l-top{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;margin-bottom:10px;flex-wrap:wrap;}
+.lesson-card h4{font-size:14px;font-weight:700;color:var(--navy);}
+.lesson-card .l-dept{font-size:11.5px;color:var(--gray-600);margin-top:2px;}
+.lesson-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:8px;}
+@media(max-width:1000px){.lesson-grid{grid-template-columns:1fr;}}
+.lesson-col .lc-label{font-size:10.5px;font-weight:800;letter-spacing:.4px;text-transform:uppercase;margin-bottom:5px;}
+.lesson-col.worked .lc-label{color:#2E7D5B;}
+.lesson-col.not .lc-label{color:#B8483A;}
+.lesson-col.rec .lc-label{color:var(--gold-dark);}
+.lesson-col p{font-size:12.5px;color:var(--gray-800);line-height:1.55;}
+
+/* Toolkit page */
+.toolkit-hero{
+  background:var(--navy-tint);border-radius:var(--radius);padding:22px 24px;margin-bottom:20px;
+  display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;
+}
+.toolkit-hero h3{font-size:16px;font-weight:800;color:var(--navy);margin-bottom:6px;}
+.toolkit-hero p{font-size:12.5px;color:var(--gray-600);max-width:520px;line-height:1.55;}
+
+.section-title-row{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;}
+.section-title-row h3{font-size:15.5px;font-weight:800;color:var(--navy);}
+
+.empty-state{
+  text-align:center;padding:40px 20px;color:var(--gray-400);font-size:13px;
+}
+
+/* ---------- Language toggle ---------- */
+.lang-toggle{
+  background:var(--white);border:1.5px solid var(--navy);color:var(--navy);
+  font-size:11.5px;font-weight:700;padding:7px 14px;border-radius:20px;
+  transition:background .15s,color .15s;white-space:nowrap;
+}
+.lang-toggle:hover{background:var(--navy);color:var(--white);}
+
+/* ---------- RTL (Arabic) overrides ---------- */
+html[dir="rtl"] body{ font-family:'Tahoma','Segoe UI',Arial,sans-serif; }
+html[dir="rtl"] .sidebar{ left:auto; right:0; }
+html[dir="rtl"] .main{ margin-left:0; margin-right:250px; }
+html[dir="rtl"] .nav-item{ border-left:none; border-right:3px solid transparent; }
+html[dir="rtl"] .nav-item.active{ border-left:none; border-right:3px solid var(--gold); }
+html[dir="rtl"] .stat-card::before{ left:auto; right:0; }
+html[dir="rtl"] .topbar .search-wrap svg{ left:auto; right:14px; }
+html[dir="rtl"] .topbar input[type="text"]{ padding:10px 38px 10px 14px; }
+html[dir="rtl"] .filter-bar .search-field svg{ left:auto; right:12px; }
+html[dir="rtl"] .filter-bar input[type="text"]{ padding:9px 34px 9px 12px; }
+html[dir="rtl"] .section-block ul li{ padding-left:0; padding-right:18px; }
+html[dir="rtl"] .section-block ul li::before{ left:auto; right:0; }
+html[dir="rtl"] .detail-hero::after{ right:auto; left:-40px; }
+</style>
+</head>
+<body>
+
+<div class="app">
+
+  <!-- SIDEBAR -->
+  <nav class="sidebar">
+    <div class="sidebar-brand">
+      <div class="crest">MoH</div>
+      <h1 data-i18n-html="brandTitleHtml">National Organizational<br>Knowledge Platform</h1>
+      <p data-i18n="brandSubtitle">Ministry of Health — Sultanate of Oman</p>
+    </div>
+    <div class="nav-list" id="navList">
+      <!-- injected -->
+    </div>
+    <div class="sidebar-footer">
+      <div class="nav-item" onclick="openContactModal()">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16v16H4z" opacity="0"/><path d="M21 8V7l-3 2-3-2-3 2-3-2-3 2-3-2v10a2 2 0 0 0 2 2h13a2 2 0 0 0 2-2V8Z"/><path d="M3 7l9 6 9-6"/></svg>
+        <span data-i18n="contactOwnerNav">Contact Initiative Owner</span>
+      </div>
+      <div class="tag" data-i18n="demoTag">Demo Prototype v1.0</div>
+    </div>
+  </nav>
+
+  <!-- MAIN -->
+  <div class="main">
+    <header class="topbar">
+      <div class="search-wrap">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg>
+        <input type="text" id="globalSearch" data-i18n-ph="globalSearchPh" placeholder="Search initiatives, best practices, lessons learned..." onkeydown="if(event.key==='Enter'){runGlobalSearch(this.value)}">
+      </div>
+      <div class="topbar-right">
+        <button class="lang-toggle" id="langToggleBtn" onclick="toggleLanguage()">العربية</button>
+        <span class="demo-pill" data-i18n="demoPill">CONCEPT DEMONSTRATION — NOT AN OFFICIAL MOH SYSTEM</span>
+        <div class="user-chip">
+          <div class="avatar">AT</div>
+          <span data-i18n="userName">Atab</span>
+        </div>
+      </div>
+    </header>
+
+    <main class="content">
+
+      <!-- ================= DASHBOARD ================= -->
+      <section class="page active" id="page-dashboard">
+        <div class="page-header">
+          <div class="eyebrow" data-i18n="dashEyebrow">Executive Overview</div>
+          <h2 data-i18n="dashTitle">Organizational Learning Dashboard</h2>
+          <p data-i18n="dashDesc">Recognition is not the end of an initiative — it is the beginning of organizational learning. This platform tracks how recognized ideas become shared, validated, adapted, and improved knowledge across the organization.</p>
+        </div>
+
+        <div class="grid grid-5" id="dashStats" style="margin-bottom:20px;"></div>
+
+        <div class="grid" style="grid-template-columns:1.5fr 1fr;gap:16px;align-items:start;">
+          <div class="panel">
+            <h3 data-i18n="dashChartTitle">Knowledge Reuse Across Departments</h3>
+            <div class="sub" data-i18n="dashChartSub">Share of departments actively reusing validated organizational knowledge</div>
+            <div class="chart-wrap" id="deptChart"></div>
+          </div>
+          <div class="panel">
+            <h3 data-i18n="dashRecentTitle">Recent Successful Initiatives</h3>
+            <div class="sub" data-i18n="dashRecentSub">Newly recognized or recently validated initiatives</div>
+            <div id="recentList"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================= INITIATIVES LIBRARY ================= -->
+      <section class="page" id="page-initiatives">
+        <div class="page-header">
+          <div class="eyebrow" data-i18n="libEyebrow">Knowledge Library</div>
+          <h2 data-i18n="libTitle">Initiatives Library</h2>
+          <p data-i18n="libDesc">Browse recognized initiatives from across the organization — search and filter by department, category, status, or year.</p>
+        </div>
+
+        <div class="filter-bar">
+          <div class="search-field">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg>
+            <input type="text" id="libSearch" data-i18n-ph="libSearchPh" placeholder="Search by title, owner, or keyword..." oninput="applyLibraryFilters()">
+          </div>
+          <select id="libDept" onchange="applyLibraryFilters()"></select>
+          <select id="libCat" onchange="applyLibraryFilters()"></select>
+          <select id="libStatus" onchange="applyLibraryFilters()"></select>
+          <select id="libYear" onchange="applyLibraryFilters()"></select>
+        </div>
+        <div class="result-count" id="libCount"></div>
+        <div class="grid grid-3" id="libraryGrid"></div>
+      </section>
+
+      <!-- ================= BEST PRACTICES ================= -->
+      <section class="page" id="page-bestpractices">
+        <div class="page-header">
+          <div class="eyebrow" data-i18n="bpEyebrow">Shared Knowledge</div>
+          <h2 data-i18n="bpTitle">Best Practices</h2>
+          <p data-i18n="bpDesc">Validated initiatives that have been made visible for cross-department learning and adaptation.</p>
+        </div>
+        <div class="grid grid-3" id="bestPracticesGrid"></div>
+      </section>
+
+      <!-- ================= INITIATIVE DETAIL ================= -->
+      <section class="page" id="page-detail">
+        <a class="back-link" style="color:var(--navy);font-size:12px;font-weight:600;display:inline-block;margin-bottom:14px;cursor:pointer;" onclick="navigate('page-initiatives')" data-i18n="backToLibrary">&larr; Back to Initiatives Library</a>
+        <div class="detail-hero">
+          <div id="detailStatusRow" style="margin-bottom:8px;"></div>
+          <h2 id="detailTitle"></h2>
+          <div class="owner-row" id="detailOwnerRow"></div>
+          <div class="cats" id="detailCats"></div>
+          <div class="actions">
+            <button class="btn btn-gold" onclick="openAdaptationModal(currentDetailId)" data-i18n="btnRequestAdaptation">Request Adaptation</button>
+            <button class="btn btn-outline" style="background:rgba(255,255,255,0.1);color:#fff;border-color:rgba(255,255,255,0.4);" onclick="openContactModal()" data-i18n="btnContactOwner">Contact Initiative Owner</button>
+          </div>
+        </div>
+
+        <div class="section-block">
+          <div class="s-label"><div class="s-letter" data-i18n="letterA">A</div><h3 data-i18n="secProblem">Problem Identified</h3></div>
+          <p id="detailProblem"></p>
+        </div>
+        <div class="section-block">
+          <div class="s-label"><div class="s-letter" data-i18n="letterB">B</div><h3 data-i18n="secIntervention">Intervention</h3></div>
+          <p id="detailIntervention"></p>
+        </div>
+        <div class="section-block">
+          <div class="s-label"><div class="s-letter" data-i18n="letterC">C</div><h3 data-i18n="secProcess">Implementation Process</h3></div>
+          <p id="detailProcess"></p>
+        </div>
+        <div class="section-block">
+          <div class="s-label"><div class="s-letter" data-i18n="letterD">D</div><h3 data-i18n="secOutcomes">Outcomes</h3></div>
+          <ul id="detailOutcomes"></ul>
+        </div>
+        <div class="section-block">
+          <div class="s-label"><div class="s-letter" data-i18n="letterE">E</div><h3 data-i18n="secLessons">Lessons Learned</h3></div>
+          <ul id="detailLessons"></ul>
+        </div>
+        <div class="section-block">
+          <div class="s-label"><div class="s-letter" data-i18n="letterF">F</div><h3 data-i18n="secResources">Evidence &amp; Resources</h3></div>
+          <div class="resource-grid" id="detailResources"></div>
+        </div>
+      </section>
+
+      <!-- ================= KNOWLEDGE JOURNEY ================= -->
+      <section class="page" id="page-journey">
+        <div class="page-header">
+          <div class="eyebrow" data-i18n="jEyebrow">The Framework</div>
+          <h2 data-i18n="jTitle">Knowledge Journey — The Seven-Stage Cycle</h2>
+          <p data-i18n="jDesc">Click each stage to see how a recognized initiative moves through the cycle. The final stage feeds directly back into organizational learning and future initiatives.</p>
+        </div>
+        <div class="journey-wrap">
+          <div class="journey-circle-box" id="journeyCircle">
+            <div class="journey-center" data-i18n-html="journeyCenterHtml">Continuous<br>Organizational<br>Learning</div>
+          </div>
+          <div class="journey-detail" id="journeyDetail"></div>
+        </div>
+      </section>
+
+      <!-- ================= LESSONS LEARNED ================= -->
+      <section class="page" id="page-lessons">
+        <div class="page-header">
+          <div class="eyebrow" data-i18n="lesEyebrow">Repository</div>
+          <h2 data-i18n="lesTitle">Lessons Learned</h2>
+          <p data-i18n="lesDesc">A searchable record of what worked, what didn't, and recommendations for future implementation — captured from validated initiatives.</p>
+        </div>
+        <div class="filter-bar">
+          <div class="search-field">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg>
+            <input type="text" id="lessonSearch" data-i18n-ph="lesSearchPh" placeholder="Search lessons by initiative or department..." oninput="renderLessons()">
+          </div>
+        </div>
+        <div id="lessonsList"></div>
+      </section>
+
+      <!-- ================= SUCCESS INDICATORS ================= -->
+      <section class="page" id="page-indicators">
+        <div class="page-header">
+          <div class="eyebrow" data-i18n="indEyebrow">Executive Metrics</div>
+          <h2 data-i18n="indTitle">Success Indicators</h2>
+          <p data-i18n="indDesc">Organizational learning performance — tracking how knowledge moves, not clinical outcomes.</p>
+        </div>
+
+        <div class="grid grid-3" id="indicatorStats" style="margin-bottom:18px;"></div>
+
+        <div class="grid" style="grid-template-columns:1fr 1fr;gap:16px;">
+          <div class="panel">
+            <h3 data-i18n="progressTitle">Progress Toward Organizational Learning Goals</h3>
+            <div class="sub" data-i18n="progressSub">Current period performance vs. annual target</div>
+            <div id="progressBars" style="margin-top:14px;"></div>
+          </div>
+          <div class="panel">
+            <h3 data-i18n="reuseTitle">Cross-Department Knowledge Reuse</h3>
+            <div class="sub" data-i18n="reuseSub">Percentage of departments actively reusing shared knowledge</div>
+            <div class="chart-wrap" id="indicatorChart"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================= GOVERNANCE ================= -->
+      <section class="page" id="page-governance">
+        <div class="page-header">
+          <div class="eyebrow" data-i18n="govEyebrow">Structure</div>
+          <h2 data-i18n="govTitle">Governance</h2>
+          <p data-i18n="govDesc">Responsibility moves from an individual initiative owner up through a structured governance model that sustains organizational learning.</p>
+        </div>
+
+        <div class="gov-flow">
+          <div class="gov-tier top">
+            <div class="g-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2 3 7v6c0 5 4 9 9 9s9-4 9-9V7l-9-5Z"/></svg></div>
+            <div><h4 data-i18n="govLeadership">Organizational Leadership</h4>
+              <div class="g-tags"><span data-i18n="govTag1">Strategic Direction</span><span data-i18n="govTag2">Governance</span><span data-i18n="govTag3">Organizational Learning Culture</span></div>
+            </div>
+          </div>
+          <div class="gov-arrow">&uarr;&darr;</div>
+          <div class="gov-tier">
+            <div class="g-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 12l2 2 4-4"/><circle cx="12" cy="12" r="9"/></svg></div>
+            <div><h4 data-i18n="govCommittee">Recognition Committee</h4>
+              <div class="g-tags"><span data-i18n="govTag4">Review</span><span data-i18n="govTag5">Validation</span><span data-i18n="govTag6">Transparency</span></div>
+            </div>
+          </div>
+          <div class="gov-arrow">&uarr;&darr;</div>
+          <div class="gov-tier">
+            <div class="g-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 10h18M9 4v16"/></svg></div>
+            <div><h4 data-i18n="govManagers">Department Managers</h4>
+              <div class="g-tags"><span data-i18n="govTag7">Knowledge Sharing</span><span data-i18n="govTag8">Local Adaptation</span><span data-i18n="govTag9">Monitoring</span></div>
+            </div>
+          </div>
+          <div class="gov-arrow">&uarr;&darr;</div>
+          <div class="gov-tier">
+            <div class="g-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M4 21v-1a8 8 0 0 1 16 0v1"/></svg></div>
+            <div><h4 data-i18n="govOwners">Initiative Owners</h4>
+              <div class="g-tags"><span data-i18n="govTag10">Practical Knowledge</span><span data-i18n="govTag11">Implementation Experience</span><span data-i18n="govTag12">Lessons Learned</span></div>
+            </div>
+          </div>
+          <p class="gov-caption" data-i18n="govCaption">Knowledge and lessons flow upward from initiative owners into governance and strategy, while direction, validation, and support flow back down — sustaining a continuous organizational learning loop.</p>
+        </div>
+      </section>
+
+      <!-- ================= REPLICATION TOOLKIT ================= -->
+      <section class="page" id="page-toolkit">
+        <div class="page-header">
+          <div class="eyebrow" data-i18n="tkEyebrow">Adapt &amp; Replicate</div>
+          <h2 data-i18n="tkTitle">Replication Toolkit</h2>
+          <p data-i18n="tkDesc">Departments do not simply copy a validated initiative — they learn from the original owner and adapt the knowledge to their own context.</p>
+        </div>
+
+        <div class="toolkit-hero">
+          <div>
+            <h3 data-i18n="tkHeroTitle">Ready to adapt a validated initiative?</h3>
+            <p data-i18n="tkHeroDesc">Submit a request to connect with the initiative owner, review documented lessons, and plan a locally adapted implementation.</p>
+          </div>
+          <button class="btn btn-gold" onclick="openAdaptationModal(null)" data-i18n="btnRequestAdaptation">Request Adaptation</button>
+        </div>
+
+        <div class="section-title-row"><h3 data-i18n="tkResourcesTitle">Toolkit Resources</h3></div>
+        <div class="resource-grid" id="toolkitResources" style="margin-bottom:26px;"></div>
+
+        <div class="section-title-row"><h3 data-i18n="tkAvailableTitle">Initiatives Available for Adaptation</h3></div>
+        <div class="grid grid-3" id="toolkitInitiatives"></div>
+      </section>
+
+    </main>
+
+    <footer class="app-footer" data-i18n="footer">Concept Demonstration Prototype – For Academic Presentation Purposes</footer>
+  </div>
+</div>
+
+<!-- ============ MODAL: REQUEST ADAPTATION ============ -->
+<div class="modal-overlay" id="modalAdapt">
+  <div class="modal">
+    <div class="modal-head">
+      <div>
+        <h3 data-i18n="modalAdaptTitle">Request Adaptation</h3>
+        <p id="adaptSubtitle">Learn from the original initiative and adapt it to your context</p>
+      </div>
+      <button class="modal-close" onclick="closeModal('modalAdapt')">✕</button>
+    </div>
+    <div class="modal-body">
+      <div class="form-note" data-i18n="adaptNote">This request will connect your team with the initiative owner to discuss local context before any adaptation begins.</div>
+      <form id="adaptForm" onsubmit="return submitAdaptForm(event)">
+        <div class="form-group" id="adaptInitiativeFieldWrap">
+          <label data-i18n="lblWhichInitiative">Which initiative are you adapting?</label>
+          <select id="adaptInitiativeSelect"></select>
+        </div>
+        <div class="form-group">
+          <label data-i18n="lblDeptInstitution">Department / Institution</label>
+          <input type="text" data-i18n-ph="phDeptInstitution" placeholder="e.g., Sohar Hospital, Emergency Department" required>
+        </div>
+        <div class="form-group">
+          <label data-i18n="lblWhyRelevant">Why is this initiative relevant to your context?</label>
+          <textarea data-i18n-ph="phWhyRelevant" placeholder="Briefly describe the local need or opportunity..." required></textarea>
+        </div>
+        <div class="form-group">
+          <label data-i18n="lblWhatAdapt">What needs to be adapted locally?</label>
+          <textarea data-i18n-ph="phWhatAdapt" placeholder="e.g., staffing model, documentation format, local workflow..." required></textarea>
+        </div>
+        <div class="form-group">
+          <label data-i18n="lblResponsible">Responsible Person</label>
+          <input type="text" data-i18n-ph="phResponsible" placeholder="Name and role" required>
+        </div>
+        <div class="form-group">
+          <label data-i18n="lblExpectedDate">Expected Implementation Date</label>
+          <input type="date" required>
+        </div>
+        <button type="submit" class="btn btn-primary btn-block" data-i18n="btnSubmitRequest">Submit Request</button>
+        <div class="success-msg" id="adaptSuccess" data-i18n="adaptSuccessMsg">Request submitted for demonstration purposes. The initiative owner and Department Manager would be notified in the full platform.</div>
+      </form>
+    </div>
+  </div>
+</div>
+
+<!-- ============ MODAL: CONTACT OWNER ============ -->
+<div class="modal-overlay" id="modalContact">
+  <div class="modal">
+    <div class="modal-head">
+      <div>
+        <h3 data-i18n="modalContactTitle">Contact Initiative Owner</h3>
+        <p data-i18n="contactSubtitle">Atab — Nursing Services, Al Amal Hospital</p>
+      </div>
+      <button class="modal-close" onclick="closeModal('modalContact')">✕</button>
+    </div>
+    <div class="modal-body">
+      <form id="contactForm" onsubmit="return submitContactForm(event)">
+        <div class="form-group">
+          <label data-i18n="lblYourName">Your Name</label>
+          <input type="text" data-i18n-ph="phYourName" placeholder="Full name" required>
+        </div>
+        <div class="form-group">
+          <label data-i18n="lblYourDept">Your Department / Institution</label>
+          <input type="text" data-i18n-ph="phYourDept" placeholder="e.g., Khoula Hospital, Quality Department" required>
+        </div>
+        <div class="form-group">
+          <label data-i18n="lblMessage">Message</label>
+          <textarea data-i18n-ph="phMessage" placeholder="What would you like to ask or discuss?" required></textarea>
+        </div>
+        <button type="submit" class="btn btn-primary btn-block" data-i18n="btnSendMessage">Send Message</button>
+        <div class="success-msg" id="contactSuccess" data-i18n="contactSuccessMsg">Message sent for demonstration purposes. In the full platform, the initiative owner would be notified directly.</div>
+      </form>
+    </div>
+  </div>
+</div>
+
+<!-- ============ MODAL: GENERIC RESOURCE ============ -->
+<div class="modal-overlay" id="modalResource">
+  <div class="modal">
+    <div class="modal-head">
+      <div>
+        <h3 id="resourceTitle">Document</h3>
+        <p id="resourceSub">Demonstration document preview</p>
+      </div>
+      <button class="modal-close" onclick="closeModal('modalResource')">✕</button>
+    </div>
+    <div class="modal-body">
+      <p id="resourceBody" style="font-size:13px;color:var(--gray-800);line-height:1.7;"></p>
+    </div>
+  </div>
+</div>
+
+<script>
+/* ======================= DATA ======================= */
+let LANG = 'en';
+
+const NAV_ITEMS = [
+  {page:'page-dashboard', labelKey:'navDashboard', icon:'M3 13h8V3H3v10Zm0 8h8v-6H3v6Zm10 0h8V11h-8v10Zm0-18v6h8V3h-8Z'},
+  {page:'page-initiatives', labelKey:'navInitiatives', icon:'M4 19.5V6a2 2 0 0 1 2-2h11a2 2 0 0 1 2 2v14M6 22h12M6 2h9M6 22a2 2 0 0 1-2-2.5'},
+  {page:'page-bestpractices', labelKey:'navBestPractices', icon:'M12 2l2.6 6.6L21 9.3l-5 4.6 1.4 6.9L12 17.6 6.6 20.8 8 13.9 3 9.3l6.4-.7Z'},
+  {page:'page-lessons', labelKey:'navLessons', icon:'M4 19.5A2.5 2.5 0 0 1 6.5 17H20M4 4.5A2.5 2.5 0 0 1 6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15Z'},
+  {page:'page-journey', labelKey:'navJourney', icon:'M12 2v4M12 18v4M4.9 4.9l2.8 2.8M16.3 16.3l2.8 2.8M2 12h4M18 12h4M4.9 19.1l2.8-2.8M16.3 7.7l2.8-2.8'},
+  {page:'page-indicators', labelKey:'navIndicators', icon:'M3 3v18h18M7 15l4-4 3 3 5-6'},
+  {page:'page-governance', labelKey:'navGovernance', icon:'M12 2 3 7v6c0 5 4 9 9 9s9-4 9-9V7l-9-5Z'},
+  {page:'page-toolkit', labelKey:'navToolkit', icon:'M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.4-3.4a5 5 0 0 1-6.4 6.4l-6.6 6.6a2 2 0 0 1-2.8-2.8l6.6-6.6a5 5 0 0 1 6.4-6.4l-3.4 3.4Z'},
+];
+
+const DEPARTMENTS = {
+  nursing:{en:"Nursing Services",ar:"خدمات التمريض"},
+  emergency:{en:"Emergency Department",ar:"قسم الطوارئ"},
+  digitalHealth:{en:"Digital Health",ar:"الصحة الرقمية"},
+  workforceDev:{en:"Workforce Development",ar:"تطوير الموارد البشرية"},
+  pharmacy:{en:"Pharmacy",ar:"الصيدلة"},
+  orgDev:{en:"Organizational Development",ar:"التطوير المؤسسي"},
+  qualityImprovement:{en:"Quality Improvement",ar:"تحسين الجودة"},
+  communityHealth:{en:"Community Health",ar:"الصحة المجتمعية"}
+};
+const DEPARTMENT_ORDER = ['nursing','emergency','digitalHealth','workforceDev','pharmacy','orgDev','qualityImprovement','communityHealth'];
+
+const CATEGORIES = {
+  leadership:{en:"Leadership",ar:"القيادة"},
+  patientSafety:{en:"Patient Safety",ar:"سلامة المرضى"},
+  qualityImprovement:{en:"Quality Improvement",ar:"تحسين الجودة"},
+  workforce:{en:"Workforce",ar:"القوى العاملة"},
+  innovation:{en:"Innovation",ar:"الابتكار"},
+  knowledgeManagement:{en:"Knowledge Management",ar:"إدارة المعرفة"},
+  digitalHealth:{en:"Digital Health",ar:"الصحة الرقمية"},
+  organizationalLearning:{en:"Organizational Learning",ar:"التعلم المؤسسي"}
+};
+const CATEGORY_ORDER = ['leadership','patientSafety','qualityImprovement','workforce','innovation','knowledgeManagement','digitalHealth','organizationalLearning'];
+
+const STATUSES = {
+  recognized:{en:"Recognized",ar:"مُعترف بها"},
+  underReview:{en:"Under Review",ar:"قيد المراجعة"},
+  validated:{en:"Validated",ar:"مُعتمدة"},
+  availableAdaptation:{en:"Available for Adaptation",ar:"متاحة للتكييف"},
+  implementedElsewhere:{en:"Implemented Elsewhere",ar:"مُطبّقة في جهة أخرى"}
+};
+const STATUS_ORDER = ['recognized','underReview','validated','availableAdaptation','implementedElsewhere'];
+
+const YEARS = [2025,2024,2023];
+
+/* ======================= UI STRINGS ======================= */
+const STR = {
+  en: {
+    brandTitleHtml:"National Organizational<br>Knowledge Platform", brandSubtitle:"Ministry of Health — Sultanate of Oman",
+    contactOwnerNav:"Contact Initiative Owner", demoTag:"Demo Prototype v1.0",
+    globalSearchPh:"Search initiatives, best practices, lessons learned...",
+    demoPill:"CONCEPT DEMONSTRATION — NOT AN OFFICIAL MOH SYSTEM", userName:"Atab",
+    footer:"Concept Demonstration Prototype – For Academic Presentation Purposes | Prepared by Atab",
+    langToggle:"العربية",
+
+    navDashboard:"Dashboard", navInitiatives:"Initiatives", navBestPractices:"Best Practices",
+    navLessons:"Lessons Learned", navJourney:"Knowledge Journey", navIndicators:"Success Indicators",
+    navGovernance:"Governance", navToolkit:"Replication Toolkit",
+
+    dashEyebrow:"Executive Overview", dashTitle:"Organizational Learning Dashboard",
+    dashDesc:"Recognition is not the end of an initiative — it is the beginning of organizational learning. This platform tracks how recognized ideas become shared, validated, adapted, and improved knowledge across the organization.",
+    dashChartTitle:"Knowledge Reuse Across Departments", dashChartSub:"Share of departments actively reusing validated organizational knowledge",
+    dashRecentTitle:"Recent Successful Initiatives", dashRecentSub:"Newly recognized or recently validated initiatives",
+    statRecognized:"Recognized Initiatives", statValidated:"Validated Initiatives", statBestPractices:"Shared Best Practices",
+    statReplicated:"Replicated / Adapted Initiatives", statLessons:"Lessons Learned Captured",
+
+    libEyebrow:"Knowledge Library", libTitle:"Initiatives Library",
+    libDesc:"Browse recognized initiatives from across the organization — search and filter by department, category, status, or year.",
+    libSearchPh:"Search by title, owner, or keyword...",
+    allDepartments:"All Departments", allCategories:"All Categories", allStatuses:"All Statuses", allYears:"All Years",
+    viewDetails:"View Details →", ownerLabel:"Owner:", resultsFound:n=>`${n} initiative${n!==1?'s':''} found`,
+    noInitiatives:"No initiatives match your filters.",
+
+    bpEyebrow:"Shared Knowledge", bpTitle:"Best Practices",
+    bpDesc:"Validated initiatives that have been made visible for cross-department learning and adaptation.",
+
+    backToLibrary:"← Back to Initiatives Library",
+    lblOwner:"Owner:", lblOrg:"Organization:", lblDept:"Department:", lblYear:"Year:",
+    btnRequestAdaptation:"Request Adaptation", btnContactOwner:"Contact Initiative Owner",
+    letterA:"A", letterB:"B", letterC:"C", letterD:"D", letterE:"E", letterF:"F",
+    secProblem:"Problem Identified", secIntervention:"Intervention", secProcess:"Implementation Process",
+    secOutcomes:"Outcomes", secLessons:"Lessons Learned", secResources:"Evidence & Resources",
+    demoDocument:"Demonstration document",
+
+    jEyebrow:"The Framework", jTitle:"Knowledge Journey — The Seven-Stage Cycle",
+    jDesc:"Click each stage to see how a recognized initiative moves through the cycle. The final stage feeds directly back into organizational learning and future initiatives.",
+    journeyCenterHtml:"Continuous<br>Organizational<br>Learning",
+    stageLabel:n=>`STAGE ${n}`,
+    journeyFeedbackNote:"<b>This stage feeds back into Stage 1 — Recognize.</b> Insights from continuous improvement inform which new initiatives are identified and recognized next, closing the organizational learning loop.",
+
+    lesEyebrow:"Repository", lesTitle:"Lessons Learned",
+    lesDesc:"A searchable record of what worked, what didn't, and recommendations for future implementation — captured from validated initiatives.",
+    lesSearchPh:"Search lessons by initiative or department...",
+    colWorked:"What Worked", colNot:"What Didn't Work", colRec:"Recommendation",
+    noLessons:"No lessons match your search.",
+
+    indEyebrow:"Executive Metrics", indTitle:"Success Indicators",
+    indDesc:"Organizational learning performance — tracking how knowledge moves, not clinical outcomes.",
+    progressTitle:"Progress Toward Organizational Learning Goals", progressSub:"Current period performance vs. annual target",
+    reuseTitle:"Cross-Department Knowledge Reuse", reuseSub:"Percentage of departments actively reusing shared knowledge",
+    indStatValidated:"Validated Initiatives", indStatVisible:"Made Visible Org-Wide", indStatAdapted:"Adapted by Other Departments",
+    indStatReuse:"Cross-Department Knowledge Reuse", indStatLessons:"Lessons Captured", indStatTime:"Avg. Time to Knowledge Publication",
+    progValidated:"Validated Initiatives (14 / 20 target)", progVisibility:"Visibility Across Departments (68% / 80% target)",
+    progAdaptation:"Adaptation Uptake (6 / 10 target)", progLessons:"Lessons Captured (27 / 35 target)",
+
+    govEyebrow:"Structure", govTitle:"Governance",
+    govDesc:"Responsibility moves from an individual initiative owner up through a structured governance model that sustains organizational learning.",
+    govLeadership:"Organizational Leadership", govTag1:"Strategic Direction", govTag2:"Governance", govTag3:"Organizational Learning Culture",
+    govCommittee:"Recognition Committee", govTag4:"Review", govTag5:"Validation", govTag6:"Transparency",
+    govManagers:"Department Managers", govTag7:"Knowledge Sharing", govTag8:"Local Adaptation", govTag9:"Monitoring",
+    govOwners:"Initiative Owners", govTag10:"Practical Knowledge", govTag11:"Implementation Experience", govTag12:"Lessons Learned",
+    govCaption:"Knowledge and lessons flow upward from initiative owners into governance and strategy, while direction, validation, and support flow back down — sustaining a continuous organizational learning loop.",
+
+    tkEyebrow:"Adapt & Replicate", tkTitle:"Replication Toolkit",
+    tkDesc:"Departments do not simply copy a validated initiative — they learn from the original owner and adapt the knowledge to their own context.",
+    tkHeroTitle:"Ready to adapt a validated initiative?",
+    tkHeroDesc:"Submit a request to connect with the initiative owner, review documented lessons, and plan a locally adapted implementation.",
+    tkResourcesTitle:"Toolkit Resources", tkAvailableTitle:"Initiatives Available for Adaptation",
+
+    modalAdaptTitle:"Request Adaptation", adaptSubtitleDefault:"Learn from the original initiative and adapt it to your context",
+    adaptSubtitleGeneric:"Select an initiative to learn from and adapt",
+    adaptNote:"This request will connect your team with the initiative owner to discuss local context before any adaptation begins.",
+    lblWhichInitiative:"Which initiative are you adapting?",
+    lblDeptInstitution:"Department / Institution", phDeptInstitution:"e.g., Sohar Hospital, Emergency Department",
+    lblWhyRelevant:"Why is this initiative relevant to your context?", phWhyRelevant:"Briefly describe the local need or opportunity...",
+    lblWhatAdapt:"What needs to be adapted locally?", phWhatAdapt:"e.g., staffing model, documentation format, local workflow...",
+    lblResponsible:"Responsible Person", phResponsible:"Name and role",
+    lblExpectedDate:"Expected Implementation Date",
+    btnSubmitRequest:"Submit Request",
+    adaptSuccessMsg:"Request submitted for demonstration purposes. The initiative owner and Department Manager would be notified in the full platform.",
+
+    modalContactTitle:"Contact Initiative Owner", contactSubtitle:"Atab — Nursing Services, Al Amal Hospital",
+    lblYourName:"Your Name", phYourName:"Full name",
+    lblYourDept:"Your Department / Institution", phYourDept:"e.g., Khoula Hospital, Quality Department",
+    lblMessage:"Message", phMessage:"What would you like to ask or discuss?",
+    btnSendMessage:"Send Message",
+    contactSuccessMsg:"Message sent for demonstration purposes. In the full platform, the initiative owner would be notified directly.",
+
+    resourceDefaultTitle:"Document", resourceDefaultSub:"Demonstration document preview"
+  },
+  ar: {
+    brandTitleHtml:"المنصة الوطنية<br>للمعرفة المؤسسية", brandSubtitle:"وزارة الصحة — سلطنة عُمان",
+    contactOwnerNav:"التواصل مع صاحب المبادرة", demoTag:"نموذج تجريبي إصدار 1.0",
+    globalSearchPh:"ابحث في المبادرات، أفضل الممارسات، الدروس المستفادة...",
+    demoPill:"نموذج توضيحي — ليس نظامًا رسميًا لوزارة الصحة", userName:"Atab",
+    footer:"نموذج توضيحي مفاهيمي – لأغراض العرض الأكاديمي | إعداد: Atab",
+    langToggle:"English",
+
+    navDashboard:"لوحة المعلومات", navInitiatives:"المبادرات", navBestPractices:"أفضل الممارسات",
+    navLessons:"الدروس المستفادة", navJourney:"رحلة المعرفة", navIndicators:"مؤشرات النجاح",
+    navGovernance:"الحوكمة", navToolkit:"حقيبة أدوات التكرار",
+
+    dashEyebrow:"نظرة تنفيذية عامة", dashTitle:"لوحة معلومات التعلم المؤسسي",
+    dashDesc:"التكريم ليس نهاية المبادرة، بل بداية التعلم المؤسسي. تتابع هذه المنصة كيف تتحول الأفكار المكرَّمة إلى معرفة مشتركة ومعتمدة ومكيَّفة ومحسَّنة عبر المؤسسة.",
+    dashChartTitle:"إعادة استخدام المعرفة بين الأقسام", dashChartSub:"نسبة الأقسام التي تعيد استخدام المعرفة المؤسسية المعتمدة بفعالية",
+    dashRecentTitle:"أحدث المبادرات الناجحة", dashRecentSub:"مبادرات كُرِّمت حديثًا أو اعتُمدت مؤخرًا",
+    statRecognized:"المبادرات المكرَّمة", statValidated:"المبادرات المعتمدة", statBestPractices:"أفضل الممارسات المشتركة",
+    statReplicated:"المبادرات المكرَّرة / المكيَّفة", statLessons:"الدروس المستفادة الموثقة",
+
+    libEyebrow:"مكتبة المعرفة", libTitle:"مكتبة المبادرات",
+    libDesc:"تصفّح المبادرات المكرَّمة من مختلف أنحاء المؤسسة — ابحث وصفِّ حسب القسم أو الفئة أو الحالة أو السنة.",
+    libSearchPh:"ابحث بالعنوان أو صاحب المبادرة أو كلمة مفتاحية...",
+    allDepartments:"كل الأقسام", allCategories:"كل الفئات", allStatuses:"كل الحالات", allYears:"كل السنوات",
+    viewDetails:"عرض التفاصيل ←", ownerLabel:"صاحب المبادرة:", resultsFound:n=>`تم العثور على ${n} مبادرة`,
+    noInitiatives:"لا توجد مبادرات مطابقة للمرشِّحات.",
+
+    bpEyebrow:"المعرفة المشتركة", bpTitle:"أفضل الممارسات",
+    bpDesc:"مبادرات معتمدة أُتيحت لتكون مرئية للتعلم والتكييف بين الأقسام.",
+
+    backToLibrary:"→ العودة إلى مكتبة المبادرات",
+    lblOwner:"صاحب المبادرة:", lblOrg:"الجهة:", lblDept:"القسم:", lblYear:"السنة:",
+    btnRequestAdaptation:"طلب تكييف", btnContactOwner:"التواصل مع صاحب المبادرة",
+    letterA:"أ", letterB:"ب", letterC:"ج", letterD:"د", letterE:"هـ", letterF:"و",
+    secProblem:"المشكلة المحددة", secIntervention:"التدخل", secProcess:"عملية التنفيذ",
+    secOutcomes:"النتائج", secLessons:"الدروس المستفادة", secResources:"الأدلة والموارد",
+    demoDocument:"مستند توضيحي",
+
+    jEyebrow:"الإطار", jTitle:"رحلة المعرفة — دورة المراحل السبع",
+    jDesc:"اضغط على كل مرحلة لمعرفة كيف تنتقل المبادرة المكرَّمة عبر الدورة. تُغذّي المرحلة الأخيرة مباشرة التعلم المؤسسي والمبادرات المستقبلية.",
+    journeyCenterHtml:"التعلم<br>المؤسسي<br>المستمر",
+    stageLabel:n=>`المرحلة ${n}`,
+    journeyFeedbackNote:"<b>تعود هذه المرحلة إلى المرحلة الأولى — التكريم.</b> تُغذّي رؤى التحسين المستمر تحديد المبادرات الجديدة التي سيتم تكريمها لاحقًا، لتُغلق حلقة التعلم المؤسسي.",
+
+    lesEyebrow:"المستودع", lesTitle:"الدروس المستفادة",
+    lesDesc:"سجل قابل للبحث لما نجح وما لم ينجح والتوصيات للتنفيذ المستقبلي — موثّق من المبادرات المعتمدة.",
+    lesSearchPh:"ابحث في الدروس حسب المبادرة أو القسم...",
+    colWorked:"ما نجح", colNot:"ما لم ينجح", colRec:"التوصية",
+    noLessons:"لا توجد دروس مطابقة لبحثك.",
+
+    indEyebrow:"مؤشرات تنفيذية", indTitle:"مؤشرات النجاح",
+    indDesc:"أداء التعلم المؤسسي — تتبّع كيفية انتقال المعرفة، وليس النتائج السريرية.",
+    progressTitle:"التقدم نحو أهداف التعلم المؤسسي", progressSub:"أداء الفترة الحالية مقابل الهدف السنوي",
+    reuseTitle:"إعادة استخدام المعرفة بين الأقسام", reuseSub:"نسبة الأقسام التي تعيد استخدام المعرفة المشتركة بفعالية",
+    indStatValidated:"المبادرات المعتمدة", indStatVisible:"أُتيحت على مستوى المؤسسة", indStatAdapted:"كُيِّفت من قِبل أقسام أخرى",
+    indStatReuse:"إعادة استخدام المعرفة بين الأقسام", indStatLessons:"الدروس الموثقة", indStatTime:"متوسط الوقت حتى نشر المعرفة",
+    progValidated:"المبادرات المعتمدة (14 / 20 هدف)", progVisibility:"الظهور بين الأقسام (68% / 80% هدف)",
+    progAdaptation:"معدل تبني التكييف (6 / 10 هدف)", progLessons:"الدروس الموثقة (27 / 35 هدف)",
+
+    govEyebrow:"الهيكل", govTitle:"الحوكمة",
+    govDesc:"تنتقل المسؤولية من صاحب المبادرة الفردي صعودًا عبر نموذج حوكمة منظم يديم التعلم المؤسسي.",
+    govLeadership:"القيادة المؤسسية", govTag1:"التوجه الاستراتيجي", govTag2:"الحوكمة", govTag3:"ثقافة التعلم المؤسسي",
+    govCommittee:"لجنة التكريم", govTag4:"المراجعة", govTag5:"الاعتماد", govTag6:"الشفافية",
+    govManagers:"مديرو الأقسام", govTag7:"مشاركة المعرفة", govTag8:"التكييف المحلي", govTag9:"المتابعة",
+    govOwners:"أصحاب المبادرات", govTag10:"المعرفة العملية", govTag11:"خبرة التنفيذ", govTag12:"الدروس المستفادة",
+    govCaption:"تتدفق المعرفة والدروس صعودًا من أصحاب المبادرات نحو الحوكمة والاستراتيجية، بينما يتدفق التوجيه والاعتماد والدعم نزولًا — لتستمر حلقة التعلم المؤسسي.",
+
+    tkEyebrow:"التكييف والتكرار", tkTitle:"حقيبة أدوات التكرار",
+    tkDesc:"لا تكتفي الأقسام بنسخ مبادرة معتمدة — بل تتعلم من صاحبها الأصلي وتكيّف المعرفة وفق سياقها الخاص.",
+    tkHeroTitle:"هل أنت مستعد لتكييف مبادرة معتمدة؟",
+    tkHeroDesc:"أرسل طلبًا للتواصل مع صاحب المبادرة، ومراجعة الدروس الموثقة، والتخطيط لتنفيذ مكيَّف محليًا.",
+    tkResourcesTitle:"موارد الحقيبة", tkAvailableTitle:"مبادرات متاحة للتكييف",
+
+    modalAdaptTitle:"طلب تكييف", adaptSubtitleDefault:"تعلّم من المبادرة الأصلية وكيّفها وفق سياقك",
+    adaptSubtitleGeneric:"اختر مبادرة للتعلم منها وتكييفها",
+    adaptNote:"سيربط هذا الطلب فريقك بصاحب المبادرة لمناقشة السياق المحلي قبل بدء أي تكييف.",
+    lblWhichInitiative:"ما المبادرة التي تنوي تكييفها؟",
+    lblDeptInstitution:"القسم / المؤسسة", phDeptInstitution:"مثال: مستشفى صحار، قسم الطوارئ",
+    lblWhyRelevant:"لماذا هذه المبادرة مناسبة لسياقك؟", phWhyRelevant:"صف باختصار الحاجة أو الفرصة المحلية...",
+    lblWhatAdapt:"ما الذي يحتاج إلى تكييف محليًا؟", phWhatAdapt:"مثال: نموذج التوظيف، صيغة التوثيق، سير العمل المحلي...",
+    lblResponsible:"الشخص المسؤول", phResponsible:"الاسم والمسمى الوظيفي",
+    lblExpectedDate:"تاريخ التنفيذ المتوقع",
+    btnSubmitRequest:"إرسال الطلب",
+    adaptSuccessMsg:"تم إرسال الطلب لأغراض العرض التوضيحي. في المنصة الكاملة، سيتم إشعار صاحب المبادرة ومدير القسم.",
+
+    modalContactTitle:"التواصل مع صاحب المبادرة", contactSubtitle:"Atab — خدمات التمريض، مستشفى الأمل",
+    lblYourName:"اسمك", phYourName:"الاسم الكامل",
+    lblYourDept:"قسمك / مؤسستك", phYourDept:"مثال: مستشفى خولة، قسم الجودة",
+    lblMessage:"الرسالة", phMessage:"ما الذي تود سؤاله أو مناقشته؟",
+    btnSendMessage:"إرسال الرسالة",
+    contactSuccessMsg:"تم إرسال الرسالة لأغراض العرض التوضيحي. في المنصة الكاملة، سيتم إشعار صاحب المبادرة مباشرة.",
+
+    resourceDefaultTitle:"مستند", resourceDefaultSub:"معاينة مستند توضيحي"
+  }
+};
+function t(key){ return STR[LANG][key]; }
+
+const INITIATIVES = [
+  {
+    id:1, featured:true, deptKey:'nursing', catKeys:['leadership','knowledgeManagement','organizationalLearning','innovation'],
+    statusKeys:['validated','availableAdaptation'], year:2025,
+    en:{
+      title:"Recognition-to-Organizational Learning Framework", owner:"Atab", org:"Al Amal Hospital",
+      summary:"A structured framework connecting recognition with knowledge capture, validation, sharing, adaptation, and continuous improvement.",
+      problem:"Successful employee initiatives were recognized, but the knowledge behind them was not consistently captured or shared across departments — meaning good ideas often stayed within the team that created them.",
+      intervention:"A structured organizational learning framework was introduced to connect recognition with knowledge capture, validation, sharing, adaptation, and continuous improvement, turning individual recognition into an organizational asset.",
+      process:"The framework was piloted within Nursing Services at Al Amal Hospital, using a simple documentation template completed at the point of recognition. The Recognition Committee reviewed and validated the captured knowledge, after which it was published to a shared library. Two other departments then requested adaptation guidance directly from the initiative owner, and outcomes were monitored over two quarters before wider rollout was proposed.",
+      outcomes:["Improved visibility of successful initiatives across departments","Increased cross-department knowledge sharing activity","Greater reuse of organizational knowledge in planning discussions","Reduced duplication of improvement efforts across teams"],
+      lessons:["Recognition alone does not guarantee knowledge transfer.","Short, structured templates increase documentation completion rates.","Committee validation builds trust in shared knowledge.","Adaptation works best when the original owner is involved early."],
+      lessonWorked:"Embedding documentation into the existing recognition workflow encouraged consistent capture.",
+      lessonNotWorked:"Early templates were too long, which discouraged quick submissions.",
+      lessonRecommendation:"Keep documentation templates short and integrate them at the point of recognition, not after."
+    },
+    ar:{
+      title:"إطار من التكريم إلى التعلم المؤسسي", owner:"Atab", org:"مستشفى الأمل",
+      summary:"إطار عمل منظم يربط التكريم بتوثيق المعرفة والتحقق منها ومشاركتها وتكييفها والتحسين المستمر.",
+      problem:"كانت المبادرات الناجحة للموظفين تُكرَّم، لكن المعرفة الكامنة خلفها لم تكن تُوثَّق أو تُشارك بشكل منتظم بين الأقسام — ما يعني أن الأفكار الجيدة كثيرًا ما تبقى حبيسة الفريق الذي أنشأها.",
+      intervention:"تم تطبيق إطار عمل منظم للتعلم المؤسسي يربط التكريم بتوثيق المعرفة والتحقق منها ومشاركتها وتكييفها وتحسينها المستمر، محوّلًا التكريم الفردي إلى أصل معرفي مؤسسي.",
+      process:"جُرِّب الإطار داخل قسم خدمات التمريض في مستشفى الأمل، باستخدام نموذج توثيق بسيط يُستكمل عند لحظة التكريم. راجعت لجنة التكريم المعرفة الموثقة واعتمدتها، ثم نُشرت في مكتبة مشتركة. طلب قسمان آخران بعد ذلك إرشادًا للتكييف مباشرة من صاحب المبادرة، وتمت متابعة النتائج على مدى فصلين قبل اقتراح التوسع.",
+      outcomes:["تحسّن مستوى ظهور المبادرات الناجحة بين الأقسام","زيادة نشاط تبادل المعرفة بين الأقسام","زيادة إعادة استخدام المعرفة المؤسسية في مناقشات التخطيط","تقليل ازدواجية جهود التحسين بين الفرق"],
+      lessons:["التكريم وحده لا يضمن انتقال المعرفة.","النماذج القصيرة والمنظمة تزيد من نسب استكمال التوثيق.","اعتماد اللجنة يبني الثقة في المعرفة المشتركة.","التكييف يعمل بشكل أفضل عند إشراك صاحب المبادرة الأصلي مبكرًا."],
+      lessonWorked:"دمج التوثيق ضمن مسار التكريم القائم شجّع على التوثيق المستمر.",
+      lessonNotWorked:"كانت النماذج الأولى طويلة جدًا، ما ثبّط التقديم السريع.",
+      lessonRecommendation:"إبقاء نماذج التوثيق قصيرة ودمجها عند لحظة التكريم مباشرة، لا بعدها."
+    }
+  },
+  {
+    id:2, featured:false, deptKey:'emergency', catKeys:['patientSafety','qualityImprovement'], statusKeys:['recognized'], year:2025,
+    en:{
+      title:"Rapid Response Nurse-Led Triage Initiative", owner:"Dr. Fatma Al Balushi", org:"Royal Hospital",
+      summary:"A nurse-led rapid triage protocol designed to prioritize critical cases earlier in the ED queue.",
+      problem:"Patients with urgent needs sometimes waited alongside lower-acuity cases before being seen, due to an informal triage sequence.",
+      intervention:"A nurse-led rapid triage protocol was introduced to prioritize cases within minutes of arrival, using a simplified acuity checklist.",
+      process:"Piloted on a single shift, refined using frontline nurse feedback, then rolled out hospital-wide with structured training sessions for all ED nursing staff.",
+      outcomes:["Improved consistency in triage prioritization","Positive feedback from nursing staff on protocol clarity","Recognized as a candidate for validation and wider sharing"],
+      lessons:["Early involvement of frontline nurses improved buy-in.","Initial protocol lacked clarity for night-shift staffing levels.","Shift-specific pilots surface issues that single-shift pilots miss."],
+      lessonWorked:"Early involvement of frontline nurses improved buy-in.",
+      lessonNotWorked:"Initial protocol lacked clarity for night-shift staffing levels.",
+      lessonRecommendation:"Pilot new protocols across all shift patterns before full rollout."
+    },
+    ar:{
+      title:"مبادرة الفرز السريع بقيادة التمريض", owner:"د. فاطمة البلوشي", org:"المستشفى السلطاني",
+      summary:"بروتوكول فرز سريع بقيادة التمريض مصمم لإعطاء الحالات الحرجة أولوية أبكر ضمن طابور الطوارئ.",
+      problem:"كان المرضى ذوو الاحتياجات العاجلة ينتظرون أحيانًا إلى جانب حالات أقل حدة قبل أن يتم استقبالهم، بسبب اعتماد تسلسل فرز غير رسمي.",
+      intervention:"تم تطبيق بروتوكول فرز سريع بقيادة التمريض لإعطاء أولوية للحالات خلال دقائق من الوصول، باستخدام قائمة تحقق مبسطة لتقييم الحدة.",
+      process:"جُرِّب على مناوبة واحدة، ثم طُوِّر بناءً على ملاحظات الممرضين في الخطوط الأمامية، وبعدها عُمِّم على مستوى المستشفى مع جلسات تدريبية منظمة لجميع طاقم تمريض الطوارئ.",
+      outcomes:["تحسّن الاتساق في تحديد أولويات الفرز","ملاحظات إيجابية من طاقم التمريض حول وضوح البروتوكول","اعتُبرت مرشحة للاعتماد والمشاركة الأوسع"],
+      lessons:["الإشراك المبكر لممرضي الخطوط الأمامية حسّن التقبل.","افتقر البروتوكول الأولي للوضوح بخصوص مستويات التوظيف الليلية.","التجارب الخاصة بكل مناوبة تكشف مشكلات تغفلها تجربة مناوبة واحدة."],
+      lessonWorked:"الإشراك المبكر لممرضي الخطوط الأمامية حسّن التقبل.",
+      lessonNotWorked:"افتقر البروتوكول الأولي للوضوح بخصوص مستويات التوظيف الليلية.",
+      lessonRecommendation:"تجربة البروتوكولات الجديدة عبر جميع أنماط المناوبات قبل التعميم الكامل."
+    }
+  },
+  {
+    id:3, featured:false, deptKey:'digitalHealth', catKeys:['digitalHealth','patientSafety'], statusKeys:['validated'], year:2024,
+    en:{
+      title:"Digital Handover Checklist", owner:"Eng. Said Al Hinai", org:"Sultan Qaboos University Hospital",
+      summary:"A digital structured checklist embedded in the hospital system to standardize shift handover content.",
+      problem:"Inconsistent shift handover practices led to information gaps between nursing teams at shift change.",
+      intervention:"A digital structured checklist embedded in the hospital system standardized the content and sequence of handover communication.",
+      process:"Co-designed with frontline nurses, tested in two wards over six weeks, then reviewed and validated by the Recognition Committee before wider publication.",
+      outcomes:["More consistent handover documentation across shifts","Easier onboarding of new nursing staff","Validated and made available for cross-department sharing"],
+      lessons:["Co-design with frontline nurses produced a checklist that fit real workflows.","Training time was underestimated for less digitally experienced staff.","Feedback loops during the pilot improved the final design."],
+      lessonWorked:"Co-design with nurses produced a checklist that fit real workflows.",
+      lessonNotWorked:"Training time was underestimated for less digitally experienced staff.",
+      lessonRecommendation:"Budget dedicated training time when introducing any new digital tool."
+    },
+    ar:{
+      title:"قائمة تسليم رقمية موحدة بين النوبات", owner:"المهندس سعيد الهنائي", org:"مستشفى جامعة السلطان قابوس",
+      summary:"قائمة تحقق رقمية منظمة مدمجة في نظام المستشفى لتوحيد محتوى تسليم المناوبات.",
+      problem:"أدت ممارسات تسليم المناوبة غير المتسقة إلى فجوات معلوماتية بين فرق التمريض عند تبديل النوبة.",
+      intervention:"قائمة تحقق رقمية منظمة مدمجة في نظام المستشفى وحّدت محتوى وتسلسل تواصل التسليم.",
+      process:"صُمِّمت بالتشارك مع الممرضين في الخطوط الأمامية، واختُبرت في جناحين على مدى ستة أسابيع، ثم راجعتها واعتمدتها لجنة التكريم قبل النشر الأوسع.",
+      outcomes:["توثيق أكثر اتساقًا للتسليم بين النوبات","تسهيل إدماج طاقم التمريض الجدد","اعتمادها وإتاحتها للمشاركة بين الأقسام"],
+      lessons:["التصميم المشترك مع الممرضين أنتج قائمة تحقق تناسب سير العمل الفعلي.","قُدِّر وقت التدريب بأقل من اللازم للموظفين الأقل خبرة رقميًا.","حلقات الملاحظات أثناء التجربة حسّنت التصميم النهائي."],
+      lessonWorked:"التصميم المشترك مع الممرضين أنتج قائمة تحقق تناسب سير العمل الفعلي.",
+      lessonNotWorked:"قُدِّر وقت التدريب بأقل من اللازم للموظفين الأقل خبرة رقميًا.",
+      lessonRecommendation:"تخصيص وقت تدريبي كافٍ عند إدخال أي أداة رقمية جديدة."
+    }
+  },
+  {
+    id:4, featured:false, deptKey:'workforceDev', catKeys:['workforce','leadership'], statusKeys:['availableAdaptation'], year:2024,
+    en:{
+      title:"Peer Mentorship Program for New Graduates", owner:"Nurse Amina Al Kindi", org:"Khoula Hospital",
+      summary:"A structured peer mentorship program pairing new graduate nurses with experienced staff.",
+      problem:"New graduate nurses reported low confidence and limited structured guidance during their first months on the ward.",
+      intervention:"A structured peer mentorship program paired new graduates with experienced nurses using defined pairing criteria.",
+      process:"Mentors were trained on coaching basics, pairing criteria were defined by ward and shift pattern, and quarterly check-ins were introduced to track progress.",
+      outcomes:["Increased new-hire confidence in self-reported surveys","Stronger department cohesion reported by ward managers","Marked available for adaptation by other departments"],
+      lessons:["Structured pairing criteria improved mentor-mentee fit.","Some mentors experienced workload overload.","Formal recognition of mentors sustains long-term engagement."],
+      lessonWorked:"Structured pairing criteria improved mentor-mentee fit.",
+      lessonNotWorked:"Some mentors experienced workload overload.",
+      lessonRecommendation:"Cap the number of mentees per mentor and formally recognize mentor contributions."
+    },
+    ar:{
+      title:"برنامج الإرشاد بين الأقران للخريجين الجدد", owner:"الممرضة أمينة الكندية", org:"مستشفى خولة",
+      summary:"برنامج إرشاد منظم بين الأقران يقرن ممرضين خريجين جدد بموظفين ذوي خبرة.",
+      problem:"أفاد الممرضون الخريجون الجدد بانخفاض الثقة ومحدودية التوجيه المنظم خلال أشهرهم الأولى في الجناح.",
+      intervention:"برنامج إرشاد منظم بين الأقران يقرن الخريجين الجدد بممرضين ذوي خبرة وفق معايير مطابقة محددة.",
+      process:"دُرِّب المرشدون على أساسيات التوجيه، وحُدِّدت معايير المطابقة حسب الجناح ونمط المناوبة، واستُحدثت متابعات ربع سنوية لتتبع التقدم.",
+      outcomes:["زيادة ثقة الموظفين الجدد وفق الاستبيانات الذاتية","تماسك أقوى بين الأقسام كما أفاد مديرو الأجنحة","أُتيحت للتكييف من قِبل أقسام أخرى"],
+      lessons:["معايير المطابقة المنظمة حسّنت توافق المرشد والمتدرب.","عانى بعض المرشدين من ضغط عمل زائد.","الاعتراف الرسمي بالمرشدين يديم المشاركة على المدى الطويل."],
+      lessonWorked:"معايير المطابقة المنظمة حسّنت توافق المرشد والمتدرب.",
+      lessonNotWorked:"عانى بعض المرشدين من ضغط عمل زائد.",
+      lessonRecommendation:"تحديد سقف لعدد المتدربين لكل مرشد، والاعتراف الرسمي بمساهمات المرشدين."
+    }
+  },
+  {
+    id:5, featured:false, deptKey:'pharmacy', catKeys:['patientSafety','qualityImprovement'], statusKeys:['implementedElsewhere'], year:2023,
+    en:{
+      title:"Medication Reconciliation Redesign", owner:"Pharm. Yousuf Al Balushi", org:"Al Nahdha Hospital",
+      summary:"A redesigned medication reconciliation workflow adding a structured cross-check step at transfer points.",
+      problem:"Medication list discrepancies occurred during patient transfers between hospital units.",
+      intervention:"A redesigned reconciliation workflow added a structured cross-check step at every transfer point, with clear ownership of each step.",
+      process:"Piloted jointly with pharmacy and nursing teams, validated by the Recognition Committee, and subsequently adapted for use by two additional hospitals.",
+      outcomes:["Adopted at two additional hospital sites","Reduced duplication of reconciliation effort across teams","Referenced in onboarding and training materials"],
+      lessons:["Cross-department pilots surface hidden workflow gaps.","The workflow was not initially integrated with the electronic health record.","Documentation must be kept current after each replication."],
+      lessonWorked:"The cross-check step at transfer points reduced ambiguity in responsibility.",
+      lessonNotWorked:"The workflow was not initially integrated with the electronic health record.",
+      lessonRecommendation:"Plan for system integration early in the design phase, not after rollout."
+    },
+    ar:{
+      title:"إعادة تصميم مطابقة الأدوية", owner:"الصيدلي يوسف البلوشي", org:"مستشفى النهضة",
+      summary:"سير عمل مُعاد تصميمه لمطابقة الأدوية يضيف خطوة تحقق منظمة عند نقاط النقل.",
+      problem:"حدثت تباينات في قوائم الأدوية أثناء نقل المرضى بين وحدات المستشفى.",
+      intervention:"أضاف سير العمل المعاد تصميمه خطوة تحقق منظمة عند كل نقطة نقل، مع تحديد واضح للمسؤولية عن كل خطوة.",
+      process:"جُرِّب بالتعاون مع فرق الصيدلة والتمريض، واعتمدته لجنة التكريم، ثم كُيِّف لاحقًا للاستخدام في مستشفيين إضافيين.",
+      outcomes:["اعتماده في موقعين إضافيين للمستشفى","تقليل ازدواجية جهد المطابقة بين الفرق","الإشارة إليه في مواد التوجيه والتدريب"],
+      lessons:["التجارب المشتركة بين الأقسام تكشف فجوات خفية في سير العمل.","لم يكن سير العمل مدمجًا مبدئيًا مع السجل الصحي الإلكتروني.","يجب إبقاء التوثيق محدّثًا بعد كل عملية تكييف."],
+      lessonWorked:"خطوة التحقق عند نقاط النقل قلّلت من الغموض في المسؤولية.",
+      lessonNotWorked:"لم يكن سير العمل مدمجًا مبدئيًا مع السجل الصحي الإلكتروني.",
+      lessonRecommendation:"التخطيط للتكامل مع الأنظمة مبكرًا في مرحلة التصميم، لا بعد التطبيق."
+    }
+  },
+  {
+    id:6, featured:false, deptKey:'orgDev', catKeys:['knowledgeManagement','innovation'], statusKeys:['underReview'], year:2025,
+    en:{
+      title:"Cross-Department Knowledge Café", owner:"Dr. Layla Al Habsi", org:"Ministry of Health Headquarters",
+      summary:"Recurring informal sessions proposed to bring initiative owners together to exchange lessons across departments.",
+      problem:"Departments rarely had structured opportunities to exchange lessons learned from their own improvement initiatives.",
+      intervention:"Recurring 'knowledge café' sessions were proposed to bring initiative owners together in an informal, cross-department setting.",
+      process:"The concept was submitted for recognition and is currently under committee review to determine validation and a wider pilot schedule.",
+      outcomes:["Early interest expressed by multiple departments","Formal outcomes pending committee validation"],
+      lessons:["Informal sharing formats attract broader participation.","Scheduling sessions across departments is a key challenge.","Visible facilitation matters for sustained attendance."],
+      lessonWorked:"Informal formats attracted wider cross-department interest.",
+      lessonNotWorked:"Scheduling sessions across departments proved difficult.",
+      lessonRecommendation:"Use a rotating schedule and designate a representative from each department."
+    },
+    ar:{
+      title:"مقهى المعرفة بين الأقسام", owner:"د. ليلى الحبسي", org:"مقر وزارة الصحة",
+      summary:"جلسات غير رسمية دورية مقترحة لجمع أصحاب المبادرات لتبادل الدروس بين الأقسام.",
+      problem:"نادرًا ما أُتيحت للأقسام فرص منظمة لتبادل الدروس المستفادة من مبادرات التحسين الخاصة بها.",
+      intervention:"اقتُرحت جلسات دورية غير رسمية على شكل «مقهى معرفة» لجمع أصحاب المبادرات في بيئة غير رسمية بين الأقسام.",
+      process:"قُدِّم المفهوم للتكريم وهو حاليًا قيد مراجعة اللجنة لتحديد الاعتماد وجدول تجريبي أوسع.",
+      outcomes:["اهتمام مبكر من عدة أقسام","النتائج الرسمية لا تزال قيد اعتماد اللجنة"],
+      lessons:["الصيغ غير الرسمية تجذب مشاركة أوسع.","جدولة الجلسات بين الأقسام تمثل تحديًا رئيسيًا.","التيسير الواضح مهم لاستمرار الحضور."],
+      lessonWorked:"الصيغ غير الرسمية جذبت اهتمامًا أوسع بين الأقسام.",
+      lessonNotWorked:"أثبتت جدولة الجلسات بين الأقسام صعوبتها.",
+      lessonRecommendation:"اعتماد جدول دوّار وتعيين ممثل من كل قسم."
+    }
+  },
+  {
+    id:7, featured:false, deptKey:'qualityImprovement', catKeys:['innovation','digitalHealth','qualityImprovement'], statusKeys:['recognized'], year:2025,
+    en:{
+      title:"Patient Flow Optimization Dashboard", owner:"Eng. Salim Al Mahrouqi", org:"Royal Hospital",
+      summary:"A live dashboard consolidating bed occupancy and patient flow data for department managers.",
+      problem:"Bed availability data was scattered across multiple spreadsheets, delaying patient flow decisions.",
+      intervention:"A live dashboard consolidated occupancy and flow data into a single view for department managers.",
+      process:"Built with hospital IT support, piloted in two departments over four weeks, and recently submitted for formal recognition.",
+      outcomes:["Faster access to flow data reported by pilot users","Formal review and validation currently pending"],
+      lessons:["Real-time data visibility supports faster local decisions.","Change management support was limited during the pilot.","Manager training accelerates adoption of new dashboards."],
+      lessonWorked:"The consolidated data view reduced time spent searching for bed availability.",
+      lessonNotWorked:"Change management support was limited during the pilot.",
+      lessonRecommendation:"Pair technical rollout with structured change management support from the start."
+    },
+    ar:{
+      title:"لوحة تحسين تدفق المرضى", owner:"المهندس سالم المحروقي", org:"المستشفى السلطاني",
+      summary:"لوحة بيانات حية توحّد بيانات إشغال الأسرّة وتدفق المرضى لمديري الأقسام.",
+      problem:"كانت بيانات توفر الأسرّة مبعثرة بين جداول بيانات متعددة، ما يؤخر قرارات تدفق المرضى.",
+      intervention:"وحّدت لوحة بيانات حية بيانات الإشغال والتدفق في عرض واحد لمديري الأقسام.",
+      process:"بُنيت بدعم من تقنية معلومات المستشفى، وجُرِّبت في قسمين على مدى أربعة أسابيع، وقُدِّمت مؤخرًا للتكريم الرسمي.",
+      outcomes:["وصول أسرع لبيانات التدفق كما أفاد مستخدمو التجربة","المراجعة والاعتماد الرسميان لا يزالان قيد الانتظار"],
+      lessons:["الرؤية الفورية للبيانات تدعم قرارات محلية أسرع.","كان الدعم في إدارة التغيير محدودًا أثناء التجربة.","تدريب المديرين يسرّع تبني اللوحات الجديدة."],
+      lessonWorked:"العرض الموحد للبيانات قلّل الوقت المستغرق في البحث عن توفر الأسرّة.",
+      lessonNotWorked:"كان الدعم في إدارة التغيير محدودًا أثناء التجربة.",
+      lessonRecommendation:"إقران أي طرح تقني بدعم منظم لإدارة التغيير منذ البداية."
+    }
+  },
+  {
+    id:8, featured:false, deptKey:'communityHealth', catKeys:['innovation','workforce'], statusKeys:['validated'], year:2024,
+    en:{
+      title:"Community Health Volunteer Network", owner:"Nurse Mariam Al Saadi", org:"Nizwa Hospital",
+      summary:"A structured volunteer network with defined roles for sustained community health outreach.",
+      problem:"Community outreach relied on ad hoc volunteer coordination with limited continuity between activities.",
+      intervention:"A structured volunteer network with defined roles and a shared tracking approach was introduced to sustain outreach efforts.",
+      process:"Piloted in one wilayat, reviewed and validated by the Recognition Committee, and shared as a candidate for replication in other regions.",
+      outcomes:["Stronger continuity of community engagement activities","Validated and made available for adaptation","Referenced by two other regions exploring similar models"],
+      lessons:["Community buy-in takes time to build.","Standardized tracking avoids duplicated coordination effort.","Local champions are essential to sustained participation."],
+      lessonWorked:"Local champions strengthened community trust and participation.",
+      lessonNotWorked:"Volunteer hours were tracked inconsistently across sites.",
+      lessonRecommendation:"Standardize a simple shared tracking tool from the outset."
+    },
+    ar:{
+      title:"شبكة المتطوعين الصحيين المجتمعيين", owner:"الممرضة مريم السعدي", org:"مستشفى نزوى",
+      summary:"شبكة تطوع منظمة بأدوار محددة لاستدامة التوعية الصحية المجتمعية.",
+      problem:"اعتمد التواصل المجتمعي على تنسيق تطوعي غير منظم بمحدودية في الاستمرارية بين الأنشطة.",
+      intervention:"أُدخلت شبكة تطوع منظمة بأدوار محددة ونهج تتبع مشترك لاستدامة جهود التوعية.",
+      process:"جُرِّبت في ولاية واحدة، وراجعتها واعتمدتها لجنة التكريم، وشُورِكت كمرشحة للتكرار في مناطق أخرى.",
+      outcomes:["استمرارية أقوى لأنشطة التواصل المجتمعي","اعتمادها وإتاحتها للتكييف","الإشارة إليها من منطقتين أخريين تستكشفان نماذج مماثلة"],
+      lessons:["بناء ثقة المجتمع يستغرق وقتًا.","التتبع الموحد يتجنب ازدواجية جهد التنسيق.","القادة المحليون أساسيون لاستمرار المشاركة."],
+      lessonWorked:"القادة المحليون عزّزوا ثقة المجتمع ومشاركته.",
+      lessonNotWorked:"جرى تتبع ساعات التطوع بشكل غير متسق بين المواقع.",
+      lessonRecommendation:"توحيد أداة تتبع مشتركة وبسيطة منذ البداية."
+    }
+  }
+];
+
+const JOURNEY_STAGES = [
+  {num:1, en:{title:"Recognize", desc:"An employee or team's successful initiative is formally recognized, marking the starting point for potential organizational learning — not the end goal."}, ar:{title:"التكريم", desc:"يُكرَّم رسميًا نجاح مبادرة موظف أو فريق، ما يمثل نقطة البداية للتعلم المؤسسي المحتمل — وليس الهدف النهائي."}},
+  {num:2, en:{title:"Document", desc:"The initiative owner captures the method, context, and key steps behind the success using a simple, structured template."}, ar:{title:"التوثيق", desc:"يوثق صاحب المبادرة الأسلوب والسياق والخطوات الأساسية وراء النجاح باستخدام نموذج بسيط ومنظم."}},
+  {num:3, en:{title:"Review & Validate", desc:"The Recognition Committee reviews the documented evidence, checks for consistency and clarity, and confirms the initiative's value for wider sharing."}, ar:{title:"المراجعة والاعتماد", desc:"تراجع لجنة التكريم الأدلة الموثقة، وتتحقق من الاتساق والوضوح، وتؤكد قيمة المبادرة للمشاركة الأوسع."}},
+  {num:4, en:{title:"Make Visible", desc:"Validated knowledge is published to the organization-wide library, becoming searchable and discoverable by every department."}, ar:{title:"الإتاحة والظهور", desc:"تُنشر المعرفة المعتمدة في المكتبة المؤسسية العامة، لتصبح قابلة للبحث والاكتشاف من قبل كل قسم."}},
+  {num:5, en:{title:"Adapt", desc:"Other departments request adaptation guidance, working directly with the original owner to fit the knowledge to their own local context."}, ar:{title:"التكييف", desc:"تطلب أقسام أخرى إرشادًا للتكييف، بالعمل مباشرة مع صاحب المبادرة الأصلي لملاءمة المعرفة لسياقها المحلي."}},
+  {num:6, en:{title:"Monitor & Learn", desc:"Department managers track how the adapted initiative performs locally, capturing new lessons as they emerge."}, ar:{title:"المتابعة والتعلم", desc:"يتابع مديرو الأقسام أداء المبادرة المكيَّفة محليًا، ويوثقون دروسًا جديدة كلما ظهرت."}},
+  {num:7, en:{title:"Continuous Improvement", desc:"Insights and lessons feed back into organizational strategy and future initiatives — closing the loop and starting the cycle again."}, ar:{title:"التحسين المستمر", desc:"تُغذّي الرؤى والدروس المستفادة الاستراتيجية المؤسسية والمبادرات المستقبلية — لتُغلق الحلقة وتبدأ الدورة من جديد."}}
+];
+
+const RESOURCE_TYPES = [
+  {key:'guide', icon:'M4 19.5A2.5 2.5 0 0 1 6.5 17H20M4 4.5A2.5 2.5 0 0 1 6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15Z',
+    en:{name:'Implementation Guide', body:"This is a demonstration placeholder. In the full platform, this document would contain the detailed, step-by-step implementation guide describing how to replicate this initiative, including required resources, timelines, and key contacts."},
+    ar:{name:'دليل التنفيذ', body:"هذا نموذج توضيحي فقط لأغراض العرض. في المنصة الكاملة، سيتضمن هذا المستند دليلاً تفصيليًا خطوة بخطوة لكيفية تكرار هذه المبادرة، متضمنًا الموارد المطلوبة والجداول الزمنية وجهات الاتصال الرئيسية."}},
+  {key:'lessons', icon:'M9 12l2 2 4-4M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z', link:'page-lessons',
+    en:{name:'Lessons Learned Report'}, ar:{name:'تقرير الدروس المستفادة'}},
+  {key:'indicators', icon:'M3 3v18h18M7 15l4-4 3 3 5-6', link:'page-indicators',
+    en:{name:'Success Indicators'}, ar:{name:'مؤشرات النجاح'}},
+  {key:'toolkit', icon:'M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.4-3.4a5 5 0 0 1-6.4 6.4l-6.6 6.6a2 2 0 0 1-2.8-2.8l6.6-6.6a5 5 0 0 1 6.4-6.4l-3.4 3.4Z',
+    en:{name:'Replication Toolkit', body:"This is a demonstration placeholder. In the full platform, this toolkit would include adaptation checklists, planning templates, and contact protocols to support departments replicating this initiative."},
+    ar:{name:'حقيبة أدوات التكرار', body:"هذا نموذج توضيحي فقط لأغراض العرض. في المنصة الكاملة، ستتضمن حقيبة الأدوات هذه قوائم تحقق للتكييف، ونماذج تخطيط، وبروتوكولات تواصل لدعم الأقسام الراغبة في تكرار هذه المبادرة."}}
+];
+
+const SHORT_DEPT = {
+  nursing:{en:'Nursing',ar:'التمريض'}, emergency:{en:'Emergency',ar:'الطوارئ'},
+  digitalHealth:{en:'Digital Health',ar:'الصحة الرقمية'}, pharmacy:{en:'Pharmacy',ar:'الصيدلة'},
+  qualityImprovement:{en:'Quality Imp.',ar:'الجودة'}, communityHealth:{en:'Community',ar:'المجتمع'},
+  workforceDev:{en:'Workforce',ar:'الكوادر'}
+};
+const DEPT_REUSE = [
+  {key:'nursing', pct:74}, {key:'emergency', pct:46}, {key:'digitalHealth', pct:61}, {key:'pharmacy', pct:58},
+  {key:'qualityImprovement', pct:52}, {key:'communityHealth', pct:41}, {key:'workforceDev', pct:49}
+];
+function localizedDeptReuse(){ return DEPT_REUSE.map(d=>({label:SHORT_DEPT[d.key][LANG], pct:d.pct})); }
+
+/* ======================= INLINE SVG BAR CHART (no external deps) ======================= */
+function renderBarChart(containerId, data, color){
+  const el = document.getElementById(containerId);
+  if(!el) return;
+  const w = Math.max(el.clientWidth || 480, 320), h = 240;
+  const padding = {top:16, right:12, bottom:30, left:30};
+  const chartW = w - padding.left - padding.right;
+  const chartH = h - padding.top - padding.bottom;
+  const barGap = 14;
+  const barW = (chartW - barGap*(data.length-1)) / data.length;
+  const maxVal = 100;
+  let grid = '';
+  [0,25,50,75,100].forEach(g=>{
+    const gy = padding.top + chartH - (g/maxVal)*chartH;
+    grid += `<line x1="${padding.left}" y1="${gy}" x2="${w-padding.right}" y2="${gy}" stroke="#EEF1F4" stroke-width="1"/>`;
+    grid += `<text x="0" y="${gy+3}" font-size="9" fill="#9AA5B1">${g}</text>`;
+  });
+  let bars = '';
+  data.forEach((d,idx)=>{
+    const barH = (d.pct/maxVal)*chartH;
+    const x = padding.left + idx*(barW+barGap);
+    const y = padding.top + (chartH - barH);
+    bars += `<rect x="${x}" y="${y}" width="${barW}" height="${barH}" rx="4" fill="${color}"/>`;
+    bars += `<text x="${x+barW/2}" y="${y-6}" text-anchor="middle" font-size="10.5" font-weight="700" fill="#2E3642">${d.pct}%</text>`;
+    bars += `<text x="${x+barW/2}" y="${h-12}" text-anchor="middle" font-size="9.5" fill="#5B6673">${d.label}</text>`;
+  });
+  el.innerHTML = `<svg viewBox="0 0 ${w} ${h}" width="100%" height="100%" preserveAspectRatio="xMidYMid meet">${grid}${bars}</svg>`;
+}
+
+let currentDetailId = 1;
+let activeStageIdx = 0;
+
+/* ======================= HELPERS ======================= */
+function icon(path, extra=''){
+  return `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" ${extra}><path d="${path}"/></svg>`;
+}
+function statusBadgeClass(key){
+  return {
+    recognized:"badge-recognized", underReview:"badge-review", validated:"badge-validated",
+    availableAdaptation:"badge-adapt", implementedElsewhere:"badge-implemented"
+  }[key] || "badge-recognized";
+}
+function getInitiative(id){ return INITIATIVES.find(i=>i.id===id); }
+function L(i){ return i[LANG]; }
+function dName(key){ return DEPARTMENTS[key][LANG]; }
+function cName(key){ return CATEGORIES[key][LANG]; }
+function sName(key){ return STATUSES[key][LANG]; }
+
+/* ======================= i18n ======================= */
+function applyStaticI18n(){
+  document.querySelectorAll('[data-i18n]').forEach(el=>{
+    const k = el.getAttribute('data-i18n');
+    if(STR[LANG][k]!==undefined) el.textContent = STR[LANG][k];
+  });
+  document.querySelectorAll('[data-i18n-html]').forEach(el=>{
+    const k = el.getAttribute('data-i18n-html');
+    if(STR[LANG][k]!==undefined) el.innerHTML = STR[LANG][k];
+  });
+  document.querySelectorAll('[data-i18n-ph]').forEach(el=>{
+    const k = el.getAttribute('data-i18n-ph');
+    if(STR[LANG][k]!==undefined) el.placeholder = STR[LANG][k];
+  });
+}
+function setLanguage(lang){
+  LANG = lang;
+  document.documentElement.lang = lang;
+  document.documentElement.dir = lang==='ar' ? 'rtl' : 'ltr';
+  document.getElementById('langToggleBtn').textContent = STR[LANG].langToggle;
+  applyStaticI18n();
+  buildNav();
+  populateFilterOptions();
+  renderDashboard();
+  applyLibraryFilters();
+  renderJourney();
+  renderIndicators();
+  const activeEl = document.querySelector('.page.active');
+  const activePage = activeEl ? activeEl.id : 'page-dashboard';
+  if(activePage==='page-bestpractices') renderBestPractices();
+  if(activePage==='page-lessons') renderLessons();
+  if(activePage==='page-toolkit') renderToolkit();
+  if(activePage==='page-detail' && currentDetailId) openDetail(currentDetailId, true);
+  document.querySelectorAll('.nav-item[data-page]').forEach(n=>{
+    n.classList.toggle('active', n.getAttribute('data-page')===activePage);
+  });
+}
+function toggleLanguage(){ setLanguage(LANG==='en' ? 'ar' : 'en'); }
+
+/* ======================= NAV / ROUTING ======================= */
+function buildNav(){
+  const list = document.getElementById('navList');
+  list.innerHTML = NAV_ITEMS.map(n=>`
+    <div class="nav-item" data-page="${n.page}" onclick="navigate('${n.page}')">
+      ${icon(n.icon)} <span>${STR[LANG][n.labelKey]}</span>
+    </div>`).join('');
+  document.querySelectorAll('.nav-item[data-page]').forEach(n=>{
+    n.classList.toggle('active', document.getElementById(n.getAttribute('data-page'))?.classList.contains('active'));
+  });
+}
+function navigate(pageId){
+  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+  document.getElementById(pageId).classList.add('active');
+  document.querySelectorAll('.nav-item[data-page]').forEach(n=>{
+    n.classList.toggle('active', n.getAttribute('data-page')===pageId);
+  });
+  window.scrollTo({top:0,behavior:'smooth'});
+  if(pageId==='page-bestpractices') renderBestPractices();
+  if(pageId==='page-lessons') renderLessons();
+  if(pageId==='page-toolkit') renderToolkit();
+  if(pageId==='page-journey' && !document.querySelector('.journey-node')) renderJourney();
+  if(pageId==='page-indicators') renderIndicators();
+}
+window.addEventListener('resize', ()=>{
+  if(document.getElementById('page-dashboard').classList.contains('active')) renderBarChart('deptChart', localizedDeptReuse(), '#0B2545');
+  if(document.getElementById('page-indicators').classList.contains('active')) renderBarChart('indicatorChart', localizedDeptReuse(), '#C9A227');
+});
+
+/* ======================= DASHBOARD ======================= */
+function renderDashboard(){
+  const stats = [
+    {label:t('statRecognized'), value:32, icon:'M12 2l2.6 6.6L21 9.3l-5 4.6 1.4 6.9L12 17.6 6.6 20.8 8 13.9 3 9.3l6.4-.7Z'},
+    {label:t('statValidated'), value:14, icon:'M9 12l2 2 4-4M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z'},
+    {label:t('statBestPractices'), value:9, icon:'M4 19.5A2.5 2.5 0 0 1 6.5 17H20M4 4.5A2.5 2.5 0 0 1 6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15Z'},
+    {label:t('statReplicated'), value:6, icon:'M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.4-3.4a5 5 0 0 1-6.4 6.4l-6.6 6.6a2 2 0 0 1-2.8-2.8l6.6-6.6a5 5 0 0 1 6.4-6.4l-3.4 3.4Z'},
+    {label:t('statLessons'), value:27, icon:'M12 2v4M12 18v4M4.9 4.9l2.8 2.8M16.3 16.3l2.8 2.8M2 12h4M18 12h4M4.9 19.1l2.8-2.8M16.3 7.7l2.8-2.8'}
+  ];
+  document.getElementById('dashStats').innerHTML = stats.map(s=>`
+    <div class="stat-card">
+      <div class="icon-wrap">${icon(s.icon)}</div>
+      <div class="value">${s.value}</div>
+      <div class="label">${s.label}</div>
+    </div>`).join('');
+
+  const recent = INITIATIVES.slice().sort((a,b)=>b.year-a.year).slice(0,4);
+  document.getElementById('recentList').innerHTML = recent.map(i=>{
+    const c = L(i);
+    return `
+    <div class="recent-row">
+      <div>
+        <div class="r-title">${c.title}</div>
+        <div class="r-meta">${dName(i.deptKey)} · ${c.owner}</div>
+      </div>
+      <span class="badge ${statusBadgeClass(i.statusKeys[0])}">${sName(i.statusKeys[0])}</span>
+    </div>`;
+  }).join('');
+
+  renderBarChart('deptChart', localizedDeptReuse(), '#0B2545');
+}
+
+/* ======================= INITIATIVES LIBRARY ======================= */
+function populateFilterOptions(){
+  const dept = document.getElementById('libDept');
+  const cat = document.getElementById('libCat');
+  const stat = document.getElementById('libStatus');
+  const yr = document.getElementById('libYear');
+  const prevDept = dept.value || 'All', prevCat = cat.value || 'All', prevStat = stat.value || 'All', prevYear = yr.value || 'All';
+  dept.innerHTML = `<option value="All">${t('allDepartments')}</option>` + DEPARTMENT_ORDER.map(k=>`<option value="${k}">${DEPARTMENTS[k][LANG]}</option>`).join('');
+  cat.innerHTML = `<option value="All">${t('allCategories')}</option>` + CATEGORY_ORDER.map(k=>`<option value="${k}">${CATEGORIES[k][LANG]}</option>`).join('');
+  stat.innerHTML = `<option value="All">${t('allStatuses')}</option>` + STATUS_ORDER.map(k=>`<option value="${k}">${STATUSES[k][LANG]}</option>`).join('');
+  yr.innerHTML = `<option value="All">${t('allYears')}</option>` + YEARS.map(y=>`<option value="${y}">${y}</option>`).join('');
+  dept.value = prevDept; cat.value = prevCat; stat.value = prevStat; yr.value = prevYear;
+}
+
+function initiativeCardHTML(i){
+  const c = L(i);
+  return `
+    <div class="init-card">
+      <div class="top-row">
+        <h4>${c.title}</h4>
+      </div>
+      <div class="meta">${dName(i.deptKey)} · ${c.org}</div>
+      <div class="meta">${t('ownerLabel')} ${c.owner} &nbsp;·&nbsp; ${i.year}</div>
+      <div class="cats">
+        ${i.statusKeys.map(k=>`<span class="badge ${statusBadgeClass(k)}">${sName(k)}</span>`).join('')}
+      </div>
+      <div class="cats">
+        ${i.catKeys.map(k=>`<span class="pill">${cName(k)}</span>`).join('')}
+      </div>
+      <button class="btn btn-outline btn-sm" style="margin-top:6px;" onclick="openDetail(${i.id})">${t('viewDetails')}</button>
+    </div>`;
+}
+
+function applyLibraryFilters(){
+  const search = document.getElementById('libSearch').value.toLowerCase();
+  const dept = document.getElementById('libDept').value;
+  const cat = document.getElementById('libCat').value;
+  const stat = document.getElementById('libStatus').value;
+  const yr = document.getElementById('libYear').value;
+
+  const filtered = INITIATIVES.filter(i=>{
+    const c = L(i);
+    const matchesSearch = !search || c.title.toLowerCase().includes(search) || c.owner.toLowerCase().includes(search) || c.summary.toLowerCase().includes(search);
+    const matchesDept = dept==='All' || i.deptKey===dept;
+    const matchesCat = cat==='All' || i.catKeys.includes(cat);
+    const matchesStat = stat==='All' || i.statusKeys.includes(stat);
+    const matchesYear = yr==='All' || String(i.year)===yr;
+    return matchesSearch && matchesDept && matchesCat && matchesStat && matchesYear;
+  });
+
+  document.getElementById('libCount').textContent = STR[LANG].resultsFound(filtered.length);
+  const grid = document.getElementById('libraryGrid');
+  grid.innerHTML = filtered.length ? filtered.map(initiativeCardHTML).join('') : `<div class="empty-state">${t('noInitiatives')}</div>`;
+}
+
+function runGlobalSearch(value){
+  if(!value) return;
+  navigate('page-initiatives');
+  document.getElementById('libSearch').value = value;
+  applyLibraryFilters();
+}
+
+/* ======================= BEST PRACTICES ======================= */
+function renderBestPractices(){
+  const items = INITIATIVES.filter(i=> i.statusKeys.includes('validated') || i.statusKeys.includes('availableAdaptation') || i.statusKeys.includes('implementedElsewhere'));
+  document.getElementById('bestPracticesGrid').innerHTML = items.map(initiativeCardHTML).join('');
+}
+
+/* ======================= INITIATIVE DETAIL ======================= */
+function openDetail(id, skipNav){
+  currentDetailId = id;
+  const i = getInitiative(id);
+  const c = L(i);
+  document.getElementById('detailStatusRow').innerHTML = i.statusKeys.map(k=>`<span class="badge ${statusBadgeClass(k)}" style="margin-right:6px;">${sName(k)}</span>`).join('');
+  document.getElementById('detailTitle').textContent = c.title;
+  document.getElementById('detailOwnerRow').innerHTML = `
+    <span>${t('lblOwner')} <b>${c.owner}</b></span>
+    <span>${t('lblOrg')} <b>${c.org}</b></span>
+    <span>${t('lblDept')} <b>${dName(i.deptKey)}</b></span>
+    <span>${t('lblYear')} <b>${i.year}</b></span>`;
+  document.getElementById('detailCats').innerHTML = i.catKeys.map(k=>`<span class="pill">${cName(k)}</span>`).join('');
+  document.getElementById('detailProblem').textContent = c.problem;
+  document.getElementById('detailIntervention').textContent = c.intervention;
+  document.getElementById('detailProcess').textContent = c.process;
+  document.getElementById('detailOutcomes').innerHTML = c.outcomes.map(o=>`<li>${o}</li>`).join('');
+  document.getElementById('detailLessons').innerHTML = c.lessons.map(l=>`<li>${l}</li>`).join('');
+  document.getElementById('detailResources').innerHTML = RESOURCE_TYPES.map(r=>`
+    <div class="resource-card" onclick="openResource('${r.key}')">
+      ${icon(r.icon)}
+      <div class="r-name">${r[LANG].name}</div>
+      <div class="r-sub">${t('demoDocument')}</div>
+    </div>`).join('');
+  if(!skipNav) navigate('page-detail');
+}
+
+function openResource(key){
+  const r = RESOURCE_TYPES.find(x=>x.key===key);
+  if(r.link){
+    navigate(r.link);
+    return;
+  }
+  document.getElementById('resourceTitle').textContent = r[LANG].name;
+  document.getElementById('resourceBody').textContent = r[LANG].body;
+  openModal('modalResource');
+}
+
+/* ======================= KNOWLEDGE JOURNEY ======================= */
+function renderJourney(){
+  const box = document.getElementById('journeyCircle');
+  box.querySelectorAll('.journey-node').forEach(n=>n.remove());
+  const R = 190, cx=230, cy=230;
+  const n = JOURNEY_STAGES.length;
+  JOURNEY_STAGES.forEach((s, idx)=>{
+    const angle = (idx / n) * 2 * Math.PI - Math.PI/2;
+    const x = cx + R * Math.cos(angle);
+    const y = cy + R * Math.sin(angle);
+    const node = document.createElement('div');
+    node.className = 'journey-node' + (idx===activeStageIdx ? ' active' : '');
+    node.style.left = x + 'px';
+    node.style.top = y + 'px';
+    node.dataset.idx = idx;
+    node.innerHTML = `<div class="n-num">${STR[LANG].stageLabel(s.num)}</div><div class="n-title">${s[LANG].title}</div>`;
+    node.onclick = ()=>selectStage(idx);
+    box.appendChild(node);
+  });
+  showStageDetail(activeStageIdx);
+}
+function selectStage(idx){
+  activeStageIdx = idx;
+  document.querySelectorAll('.journey-node').forEach(n=>n.classList.toggle('active', Number(n.dataset.idx)===idx));
+  showStageDetail(idx);
+}
+function showStageDetail(idx){
+  const s = JOURNEY_STAGES[idx];
+  const c = s[LANG];
+  const isLast = idx === JOURNEY_STAGES.length-1;
+  document.getElementById('journeyDetail').innerHTML = `
+    <div class="jd-num">${s.num}</div>
+    <h3>${c.title}</h3>
+    <p>${c.desc}</p>
+    ${isLast ? `<div class="journey-arrow-note">${t('journeyFeedbackNote')}</div>` : ''}
+  `;
+}
+
+/* ======================= LESSONS LEARNED ======================= */
+function renderLessons(){
+  const search = (document.getElementById('lessonSearch').value || '').toLowerCase();
+  const filtered = INITIATIVES.filter(i => { const c=L(i); return !search || c.title.toLowerCase().includes(search) || dName(i.deptKey).toLowerCase().includes(search); });
+  const list = document.getElementById('lessonsList');
+  list.innerHTML = filtered.length ? filtered.map(i=>{
+    const c = L(i);
+    return `
+    <div class="lesson-card">
+      <div class="l-top">
+        <div>
+          <h4>${c.title}</h4>
+          <div class="l-dept">${dName(i.deptKey)} · ${c.org}</div>
+        </div>
+        <span class="badge ${statusBadgeClass(i.statusKeys[0])}">${sName(i.statusKeys[0])}</span>
+      </div>
+      <div class="lesson-grid">
+        <div class="lesson-col worked"><div class="lc-label">${t('colWorked')}</div><p>${c.lessonWorked}</p></div>
+        <div class="lesson-col not"><div class="lc-label">${t('colNot')}</div><p>${c.lessonNotWorked}</p></div>
+        <div class="lesson-col rec"><div class="lc-label">${t('colRec')}</div><p>${c.lessonRecommendation}</p></div>
+      </div>
+    </div>`;
+  }).join('') : `<div class="empty-state">${t('noLessons')}</div>`;
+}
+
+/* ======================= SUCCESS INDICATORS ======================= */
+function renderIndicators(){
+  const stats = [
+    {label:t('indStatValidated'), value:"14", icon:'M9 12l2 2 4-4M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z'},
+    {label:t('indStatVisible'), value:"68%", icon:'M2 12s4-7 10-7 10 7 10 7-4 7-10 7-10-7-10-7Z'},
+    {label:t('indStatAdapted'), value:"6", icon:'M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.4-3.4a5 5 0 0 1-6.4 6.4l-6.6 6.6a2 2 0 0 1-2.8-2.8l6.6-6.6a5 5 0 0 1 6.4-6.4l-3.4 3.4Z'},
+    {label:t('indStatReuse'), value:"42%", icon:'M17 20h5v-2a4 4 0 0 0-3-3.87M9 20H4v-2a4 4 0 0 1 3-3.87M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8Zm-4 8v-1a4 4 0 0 1 8 0v1'},
+    {label:t('indStatLessons'), value:"27", icon:'M4 19.5A2.5 2.5 0 0 1 6.5 17H20M4 4.5A2.5 2.5 0 0 1 6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15Z'},
+    {label:t('indStatTime'), value:LANG==='ar' ? "5.2 أسابيع" : "5.2 wks", icon:'M12 2v4M12 18v4M4.9 4.9l2.8 2.8M16.3 16.3l2.8 2.8M2 12h4M18 12h4M4.9 19.1l2.8-2.8M16.3 7.7l2.8-2.8'}
+  ];
+  document.getElementById('indicatorStats').innerHTML = stats.map(s=>`
+    <div class="stat-card">
+      <div class="icon-wrap">${icon(s.icon)}</div>
+      <div class="value">${s.value}</div>
+      <div class="label">${s.label}</div>
+    </div>`).join('');
+
+  const progress = [
+    {label:t('progValidated'), pct:70, gold:false},
+    {label:t('progVisibility'), pct:68, gold:true},
+    {label:t('progAdaptation'), pct:60, gold:false},
+    {label:t('progLessons'), pct:77, gold:true}
+  ];
+  document.getElementById('progressBars').innerHTML = progress.map(p=>`
+    <div class="progress-row">
+      <div class="pr-top"><span>${p.label}</span><b>${p.pct}%</b></div>
+      <div class="progress-track"><div class="progress-fill ${p.gold?'gold':''}" style="width:${p.pct}%;"></div></div>
+    </div>`).join('');
+
+  renderBarChart('indicatorChart', localizedDeptReuse(), '#C9A227');
+}
+
+/* ======================= REPLICATION TOOLKIT ======================= */
+function renderToolkit(){
+  document.getElementById('toolkitResources').innerHTML = RESOURCE_TYPES.map(r=>`
+    <div class="resource-card" onclick="openResource('${r.key}')">
+      ${icon(r.icon)}
+      <div class="r-name">${r[LANG].name}</div>
+      <div class="r-sub">${t('demoDocument')}</div>
+    </div>`).join('');
+  const avail = INITIATIVES.filter(i=>i.statusKeys.includes('availableAdaptation'));
+  document.getElementById('toolkitInitiatives').innerHTML = avail.map(initiativeCardHTML).join('');
+}
+
+/* ======================= MODALS ======================= */
+function openModal(id){ document.getElementById(id).classList.add('open'); }
+function closeModal(id){ document.getElementById(id).classList.remove('open'); }
+document.querySelectorAll('.modal-overlay').forEach(ov=>{
+  ov.addEventListener('click', e=>{ if(e.target===ov) ov.classList.remove('open'); });
+});
+
+function openAdaptationModal(initiativeId){
+  const select = document.getElementById('adaptInitiativeSelect');
+  select.innerHTML = INITIATIVES.map(i=>`<option value="${i.id}">${L(i).title}</option>`).join('');
+  if(initiativeId){
+    select.value = initiativeId;
+    document.getElementById('adaptSubtitle').textContent = L(getInitiative(initiativeId)).title;
+  } else {
+    document.getElementById('adaptSubtitle').textContent = t('adaptSubtitleGeneric');
+  }
+  document.getElementById('adaptSuccess').classList.remove('show');
+  document.getElementById('adaptForm').reset();
+  openModal('modalAdapt');
+}
+function submitAdaptForm(e){
+  e.preventDefault();
+  document.getElementById('adaptSuccess').classList.add('show');
+  setTimeout(()=>{ closeModal('modalAdapt'); }, 1800);
+  return false;
+}
+
+function openContactModal(){
+  document.getElementById('contactSuccess').classList.remove('show');
+  document.getElementById('contactForm').reset();
+  openModal('modalContact');
+}
+function submitContactForm(e){
+  e.preventDefault();
+  document.getElementById('contactSuccess').classList.add('show');
+  setTimeout(()=>{ closeModal('modalContact'); }, 1800);
+  return false;
+}
+
+/* ======================= INIT ======================= */
+function init(){
+  document.getElementById('resourceTitle').textContent = STR.en.resourceDefaultTitle;
+  document.getElementById('resourceSub').textContent = STR.en.resourceDefaultSub;
+  buildNav();
+  populateFilterOptions();
+  renderDashboard();
+  applyLibraryFilters();
+  renderJourney();
+  renderIndicators();
+  applyStaticI18n();
+  navigate('page-dashboard');
+}
+init();
+</script>
+</body>
+</html>
